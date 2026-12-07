@@ -1,0 +1,17 @@
+# SYN-ViECap as the second captioner of the COCO source: the arms `pcmnet` (SYN-ViECap), `sync`
+# and `repair`, trained on the pairs of the COCO run with ViECap's captioner instead of
+# PCM-Net. The captioner is a property of the profile (`[training] captioner`); the arms are the
+# registry's arms. The profile sets no run name: it trains in the run tree of `coco.toml` (stages
+# 05 and 06 under `viecap/`), reading the pairs of stage 04 there, and its plan runs stages 01-04
+# once if they are missing. The recipe is the `[viecap]` defaults (batch 80, AdamW, warm-up 5,000
+# steps, beam 5), so a window is floor(SynC pairs / 80) steps.
+extends = "coco.toml"
+
+[training]
+captioner = "viecap"
+# The core three arms in the order of the runs: the baselines, then the main arm.
+methods = ["sync", "pcmnet", "repair"]
+
+[audit]
+# The pairs are those of the COCO profile and are audited there.
+arms = []

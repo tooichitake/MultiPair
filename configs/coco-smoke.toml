@@ -1,0 +1,22 @@
+# Smoke profile of the COCO chain: the baselines and the main arm on two windows, in a run tree of its own,
+# to see the GPU path work (selector, pairing over the finished render bank, a short fit, the
+# readings of its windows, a small audit) before a formal run. The fits are not results, and a
+# smoke profile needs no protocol record. The render banks are the source's (a render is drawn
+# once).
+extends = "coco.toml"
+
+[experiment]
+run = "coco-smoke"
+smoke = true
+
+[training]
+# The baselines and the main arm are trained; the 100 % render arm only runs its stage 04 (the
+# selection analysis reads it).
+methods = ["sync", "pcmnet", "repair", "repair_all"]
+windows = 2
+
+[audit]
+sample_pairs = 40
+render_pairs = 40
+human_sample_pairs = 20
+human_render_pairs = 20

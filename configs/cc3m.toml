@@ -1,0 +1,18 @@
+# CC3M as a training source: a locked sample of its captions, drawn with SD1.4 by stage 01 (no
+# released pictures exist), trained as `pcmnet`, `sync` and `repair` and evaluated on
+# COCO, the default benchmark list. `[selection]` keeps its defaults: the lowest kept round-trip
+# score its feature columns need is the source's own, read from stage 02.
+
+[source]
+name = "cc3m"
+pool = "generated"
+
+[training]
+methods = ["pcmnet", "sync", "repair"]
+
+[audit]
+# Post hoc only. The same three arms as the other sources; the blind human export takes 150 pairs
+# of each stratum (the default is 400).
+arms = ["sync", "pcmnet", "repair"]
+human_sample_pairs = 150
+human_render_pairs = 150

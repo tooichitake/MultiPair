@@ -1,0 +1,16 @@
+# Smoke profile of the ViECap captioner: the baseline arm `pcmnet` (SYN-ViECap on the data of
+# PCM-Net, which needs no pairing stage) on two windows and one seed, in the run tree of the COCO
+# smoke profile (`05_training/viecap/`, `06_evaluation/viecap/`). It only shows that the GPU path of
+# stages 05 and 06 works (the training steps, the window decodes of the three benchmarks, the
+# readings) and that the captions stop; the fit is not a result. Everything else is the formal
+# ViECap profile's.
+extends = "coco-viecap.toml"
+
+[experiment]
+run = "coco-smoke"
+smoke = true
+
+[training]
+methods = ["pcmnet"]
+windows = 2
+seeds = [1234]  # one seed shows the path: the three fits of an arm train one after the other

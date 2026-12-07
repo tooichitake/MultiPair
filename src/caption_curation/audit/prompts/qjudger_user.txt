@@ -1,0 +1,26 @@
+# Text Prompt Used to Generate the Image
+{prompt}
+
+# Generated Image
+<image>
+
+# Evaluation Dimension
+{level1_dim}
+
+# Scoring Rules
+- **0 (Fail)**: Clear defect present. Would noticeably reduce image quality.
+- **1 (Pass)**: No defect. Meets baseline expectations.
+- **2 (Excel)**: Exceptionally executed. Only when concrete excellence is observable.
+- **N/A**: This criterion does not apply to this image/prompt.
+
+# Evaluation Checklist
+{format_checklist}
+
+# Output Format
+Respond with a valid JSON object only (no markdown code blocks):
+{{
+  "{{level2_dim}}": {{
+    "{{level3_dim}}": {{"score": 0|1|2}},
+    "{{level3_dim}}": {{"score": "N/A"}}
+  }}
+}}

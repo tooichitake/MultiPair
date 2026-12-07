@@ -1,0 +1,12 @@
+\begin{tabular}{l cc ccc}
+\toprule
+Method & \shortstack{Images\\per caption} & Score & COCO & Flickr30k & NoCaps \\
+\midrule
+SynC & 1.00 & 0.900 & 126.6 & 126.8 & 126.3 \\
+\quad + selective re-rendering & 2.85 & 0.831 & 134.6 & 134.8 & 134.3 \\
+\quad + multi-image pairing & 3.52 & 0.837 & 132.6 & 132.8 & 132.3 \\
+\rowcolor{oursrow}\quad + both (MultiPair) & 2.88 & 0.870 & 130.6 & 130.8 & 130.3 \\
+\midrule
+One-image control & 1.00 & 0.886 & \textbf{148.6} & \textbf{148.8} & \textbf{148.3} \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,24 @@
+\begin{tabular}{l ccc ccc ccc}
+\toprule
+\multirow{2}{*}{Method} & \multicolumn{3}{c}{COCO} & \multicolumn{3}{c}{Flickr30k} & \multicolumn{3}{c}{NoCaps} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+ & Seed 1 & Seed 2 & Seed 3 & Seed 1 & Seed 2 & Seed 3 & Seed 1 & Seed 2 & Seed 3 \\
+\midrule
+PCM-Net & 124.11 & 125.17 & 124.57 & 125.08 & 125.01 & 124.29 & 123.61 & 124.44 & 124.74 \\
+SynC & 126.11 & 127.17 & 126.57 & 127.08 & 127.01 & 126.29 & 125.61 & 126.44 & 126.74 \\
+\quad + selective re-rendering & 134.11 & 135.17 & 134.57 & 135.08 & 135.01 & 134.29 & 133.61 & 134.44 & 134.74 \\
+\quad + multi-image pairing & 132.11 & 133.17 & 132.57 & 133.08 & 133.01 & 132.29 & 131.61 & 132.44 & 132.74 \\
+\rowcolor{oursrow}\quad + both (MultiPair) & 130.11 & 131.17 & 130.57 & 131.08 & 131.01 & 130.29 & 129.61 & 130.44 & 130.74 \\
+\midrule
+\multicolumn{10}{l}{\textit{Variants of MultiPair}} \\
+w/o reuse penalty & 136.11 & 137.17 & 136.57 & 137.08 & 137.01 & 136.29 & 135.61 & 136.44 & 136.74 \\
+Random selection & 138.11 & 139.17 & 138.57 & 139.08 & 139.01 & 138.29 & 137.61 & 138.44 & 138.74 \\
+All captions re-rendered & 140.11 & 141.17 & 140.57 & 141.08 & 141.01 & 140.29 & 139.61 & 140.44 & 140.74 \\
+SD v1.4 generator & 142.11 & 143.17 & 142.57 & 143.08 & 143.01 & 142.29 & 141.61 & 142.44 & 142.74 \\
+\midrule
+\multicolumn{10}{l}{\textit{Variants with fewer images}} \\
+One-image control & 148.11 & 149.17 & 148.57 & 149.08 & 149.01 & 148.29 & 147.61 & 148.44 & 148.74 \\
+Up to one related image & 144.11 & 145.17 & 144.57 & 145.08 & 145.01 & 144.29 & 143.61 & 144.44 & 144.74 \\
+Up to two related images & 146.11 & 147.17 & 146.57 & 147.08 & 147.01 & 146.29 & 145.61 & 146.44 & 146.74 \\
+\bottomrule
+\end{tabular}

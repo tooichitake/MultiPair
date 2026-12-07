@@ -1,0 +1,107 @@
+{
+ "schema": "examples-v1",
+ "figures": {
+  "teaser": {
+   "reason": "One caption the SD picture serves badly and the render serves well, shown with its own pictures and with pictures of related captions, next to the most reused picture of SynC.",
+   "ids": [
+    {
+     "caption_row": 93486,
+     "reason": "the r21 teaser caption (two giraffes in front of a building near cherry trees): SigLIP2 0.11 for the SD picture, 0.25 for the FLUX render; its own and related pictures are read from the main arm's pairs.npz, the SynC picture is the most reused one (stage 02 pairs)"
+    }
+   ]
+  },
+  "qualitative_captions": {
+   "reason": "Twelve random COCO test images with a reference and the captions of SynC and the main arm at seed 1234 (the caption is taken from the chosen window); no selection by score.",
+   "rule": {
+    "seed": 0,
+    "count": 12,
+    "filters": {
+     "benchmark": "coco",
+     "split": "test",
+     "fit_seed": 1234,
+     "arms": [
+      "sync",
+      "repair"
+     ],
+     "unsupported_words": "chair__hallucinated"
+    }
+   }
+  },
+  "qualitative_selected": {
+   "reason": "Registered rule over the COCO test images, PCM-Net, the fits of seeds 1234, 1235 and 1236 at their reported windows. Win: per-image CIDEr of the main arm exceeds SynC's by at least 30 in every seed; the main arm names at least one COCO object and no object without reference support in seed 1234 and in at least two of three seeds; SynC names an unsupported object or misses the main object (the COCO object named by at least three of five references) in seed 1234 and in at least two of three seeds; the four images are chosen among the images that satisfy the rule. Failure: the mirror rule, CIDEr lower by at least 30 in every seed, the main arm names an unsupported object in seed 1234 and in at least two of three seeds, SynC none in seed 1234. The reference shown is the first one that names the main object.",
+   "ids": [
+    {
+     "image_id": "image:a66ddfb51e0846877163feeb4bdf6eba7ffb63a4b4bb92978cd4d5fcf95fcdc0",
+     "reference_word": "suitcase",
+     "reason": "COCO_val2014_000000261948, win by the rule (CIDEr difference 123, 166, 83 over the three seeds; mean 124): the main object, a suitcase, and its colors"
+    },
+    {
+     "image_id": "image:4ba6edfc0fee2bc8987b115d714290b068fd761f58df639a5221ae073083d76d",
+     "reference_word": "parking meter",
+     "reason": "COCO_val2014_000000476339, win by the rule (146, 75, 92; mean 104): the main object, a parking meter, where SynC names a fire hydrant in all three seeds"
+    },
+    {
+     "image_id": "image:1208cbc9dacfd2679ce9325ba282adcdd5d60e337009d146d65e4a90b7c1d9a8",
+     "reference_word": "bear",
+     "reason": "COCO_val2014_000000458177, win by the rule (118, 118, 34; mean 90): the main object, bears, where SynC names other animals"
+    },
+    {
+     "image_id": "image:8825b8f51d2802652fc25eed2dc397cf7279f14a8e0a6568e44ad8735a28736a",
+     "reference_word": "skis",
+     "failure": true,
+     "reason": "COCO_val2014_000000015050, failure by the mirror rule (-123, -71, -81; mean -92): the main arm names a snowboard for skis, the typical error of adding or swapping an object"
+    }
+   ],
+   "filters": {
+    "benchmark": "coco",
+    "split": "test",
+    "fit_seed": 1234,
+    "arms": [
+     "sync",
+     "repair"
+    ],
+    "unsupported_words": "chair__hallucinated",
+    "cider_margin": 30
+   }
+  },
+  "qualitative_training_pairs": {
+   "reason": "Random captions of the main arm that have an own and at least one related picture, with every picture the arm pairs with them.",
+   "rule": {
+    "seed": 0,
+    "count": 4,
+    "filters": {
+     "arm": "repair",
+     "captions": "with an own and a related picture"
+    }
+   }
+  },
+  "qualitative_training_pairs_sources": {
+   "reason": "Random captions of the main arm in each of the four caption sources that have an own and at least one related picture, with every picture the arm pairs with them (two per source, each source drawn with seed 1; the supplement's figure of training pairs).",
+   "rule": {
+    "seed": 1,
+    "count": 2,
+    "filters": {
+     "arm": "repair",
+     "captions": "with an own and a related picture",
+     "sources": [
+      "coco",
+      "flickr30k",
+      "cc3m",
+      "ss1m"
+     ]
+    }
+   }
+  },
+  "qualitative_rerendered": {
+   "reason": "Random re-rendered captions with their SD picture, their FLUX render and the SigLIP2 values read from render_gain.npz.",
+   "rule": {
+    "seed": 0,
+    "count": 4,
+    "filters": {
+     "arm": "repair",
+     "captions": "in the render set"
+    }
+   }
+  }
+ }
+}

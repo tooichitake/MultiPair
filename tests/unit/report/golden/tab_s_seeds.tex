@@ -1,0 +1,35 @@
+\begin{tabular}{ll cccc}
+\toprule
+Setting & Method & Seed 1 & Seed 2 & Seed 3 & Mean \\
+\midrule
+\multicolumn{6}{l}{\textit{PCM-Net}} \\
+Flickr30k $\Rightarrow$ Flickr30k & PCM-Net & 122.97 & 123.63 & 124.97 & 123.9 \\
+ & + SynC & 124.97 & 125.63 & 126.97 & 125.9 \\
+\rowcolor{oursrow} & + MultiPair & 128.97 & 129.63 & 130.97 & 129.9 \\
+\midrule
+Flickr30k $\Rightarrow$ COCO & PCM-Net & 124.43 & 122.56 & 123.61 & 123.5 \\
+ & + SynC & 126.43 & 124.56 & 125.61 & 125.5 \\
+\rowcolor{oursrow} & + MultiPair & 130.43 & 128.56 & 129.61 & 129.5 \\
+\midrule
+CC3M $\Rightarrow$ COCO & PCM-Net & 124.89 & 124.51 & 124.46 & 124.6 \\
+ & + SynC & 126.89 & 126.51 & 126.46 & 126.6 \\
+\rowcolor{oursrow} & + MultiPair & 130.89 & 130.51 & 130.46 & 130.6 \\
+\midrule
+SS1M $\Rightarrow$ COCO & PCM-Net & 120.83 & 123.84 & 124.31 & 123.0 \\
+ & + SynC & 122.83 & 125.84 & 126.31 & 125.0 \\
+\rowcolor{oursrow} & + MultiPair & 126.83 & 129.84 & 130.31 & 129.0 \\
+\midrule
+\multicolumn{6}{l}{\textit{SYN-ViECap}} \\
+COCO $\Rightarrow$ COCO & SYN-ViECap & 94.11 & 95.17 & 94.57 & 94.6 \\
+ & + SynC & 96.11 & 97.17 & 96.57 & 96.6 \\
+\rowcolor{oursrow} & + MultiPair & 100.11 & 101.17 & 100.57 & 100.6 \\
+\midrule
+COCO $\Rightarrow$ Flickr30k & SYN-ViECap & 95.08 & 95.01 & 94.29 & 94.8 \\
+ & + SynC & 97.08 & 97.01 & 96.29 & 96.8 \\
+\rowcolor{oursrow} & + MultiPair & 101.08 & 101.01 & 100.29 & 100.8 \\
+\midrule
+COCO $\Rightarrow$ NoCaps & SYN-ViECap & 93.61 & 94.44 & 94.74 & 94.3 \\
+ & + SynC & 95.61 & 96.44 & 96.74 & 96.3 \\
+\rowcolor{oursrow} & + MultiPair & 99.61 & 100.44 & 100.74 & 100.3 \\
+\bottomrule
+\end{tabular}

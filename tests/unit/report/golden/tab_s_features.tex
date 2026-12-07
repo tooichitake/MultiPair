@@ -1,0 +1,17 @@
+\begin{tabular}{l c >{\raggedright\arraybackslash}p{4.1cm}}
+\toprule
+Group & Statistics & Description \\
+\midrule
+Candidates & 13 & alignment scores and SigLIP2 similarities of its candidates in the original pool \\
+Original image & 6 & rank, alignment score, and SigLIP2 similarity of the caption's original image \\
+Original-pool assignment & 6 & how the flow (3) on the original pool, with all candidates admissible, treats the caption and its original image \\
+Hubness & 6 & how often the caption and its original image are retrieved, also by poor matches \\
+Neighborhood & 3 & alignment scores of the captions whose images it retrieves \\
+Text & 10 & length, word frequencies of the source, rare words, and duplicates \\
+Typicality, MiniLM & 19 & nearest $k$-means center, cosine to the mean, cluster size, and principal components of the MiniLM sentence embedding \\
+Typicality, SigLIP2 text & 19 & nearest $k$-means center, cosine to the mean, cluster size, and principal components of the SigLIP2 text embedding \\
+Typicality, SigLIP2 image & 19 & nearest $k$-means center, cosine to the mean, cluster size, and principal components of the SigLIP2 embedding of the original image \\
+\midrule
+Total & 101 &  \\
+\bottomrule
+\end{tabular}

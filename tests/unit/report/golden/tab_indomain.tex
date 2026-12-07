@@ -1,0 +1,18 @@
+\begin{tabular}{l ccccc ccccc}
+\toprule
+\multirow{2}{*}{Method} & \multicolumn{5}{c}{COCO} & \multicolumn{5}{c}{Flickr30k} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+ & B@4 & M & R & C & S & B@4 & M & R & C & S \\
+\midrule
+\multicolumn{11}{l}{\textit{Text-only training}} \\
+DeCap~\cite{decap} & 24.7 & 26.2 & -- & 27.7 & 29.2 & 21.2 & 22.7 & -- & 24.2 & 25.7 \\
+MeaCap$^{\dagger}$~\cite{meacap} & 27.2 & 28.7 & 30.2 & 31.7 & 33.2 & 22.3 & 23.8 & 25.3 & 26.8 & \underline{28.3} \\
+\midrule
+\multicolumn{11}{l}{\textit{Training on synthetic images}} \\
+NES$^{\dagger}$~\cite{nes} & 31.3 & \underline{32.8} & -- & 34.3 & \underline{35.8} & 23.4 & 24.9 & -- & 26.4 & 27.9 \\
+ReCap$^{\dagger}$~\cite{recap} & 32.4 & \textbf{33.9} & -- & 35.4 & \textbf{36.9} & 25.1 & 26.6 & -- & 28.1 & \textbf{29.6} \\
+PCM-Net & 41.5 & 31.2 & 62.3 & 124.6 & 24.9 & 41.3 & 31.0 & 61.9 & 123.9 & 24.8 \\
+\quad + SynC & \underline{42.2} & 31.7 & \underline{63.3} & \underline{126.6} & 25.3 & \underline{42.0} & \underline{31.5} & \underline{62.9} & \underline{125.9} & 25.2 \\
+\rowcolor{oursrow}\quad + MultiPair$^{\ddagger}$ & \textbf{43.5} & 32.7 & \textbf{65.3} & \textbf{130.6} & 26.1 & \textbf{43.3} & \textbf{32.5} & \textbf{64.9} & \textbf{129.9} & 26.0 \\
+\bottomrule
+\end{tabular}

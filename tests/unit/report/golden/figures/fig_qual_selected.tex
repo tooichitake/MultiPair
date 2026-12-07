@@ -1,0 +1,25 @@
+\providecommand{\unsupported}[1]{\setbox0\hbox{\textcolor{red!70!black}{#1}}\copy0\llap{\textcolor{red!70!black}{\vrule width\wd0 height-0.7pt depth 1.1pt}}}%
+\begin{minipage}[t]{0.232\textwidth}
+\includegraphics[width=\linewidth]{figures/qual_sel0.jpg}\\[2pt]
+\raggedright\footnotesize
+\textbf{(a)}\\
+\textbf{GT:} A person holding an umbrella.\\
+\textbf{SynC:} A horse in a field.\\
+\textbf{MultiPair:} A laptop and a keyboard on a desk.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.232\textwidth}
+\includegraphics[width=\linewidth]{figures/qual_sel1.jpg}\\[2pt]
+\raggedright\footnotesize
+\textbf{(b)}\\
+\textbf{GT:} A dog next to a bus.\\
+\textbf{SynC:} A \unsupported{laptop} and a \unsupported{keyboard} on a desk.\\
+\textbf{MultiPair:} A mouse and a \unsupported{cup} beside a bus.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.232\textwidth}
+\includegraphics[width=\linewidth]{figures/qual_sel2.jpg}\\[2pt]
+\raggedright\footnotesize
+\textbf{(c) Failure case}\\
+\textbf{GT:} A bus parked beside another bus.\\
+\textbf{SynC:} A mouse and a \unsupported{cup} beside a bus.\\
+\textbf{MultiPair:} A bike leaning on a fence.
+\end{minipage}

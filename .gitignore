@@ -1,0 +1,38 @@
+# Datasets, models and run outputs.
+/data/
+/models/
+/runs/
+/report_inputs/
+
+# Machine-specific configuration.
+/configs/machine.toml
+.env
+.env.*
+
+# Caches and build products.
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Large binary files.
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.bin
+*.onnx
+*.npy
+*.npz
+*.pkl
+*.h5
+*.parquet
+*.arrow
+*.zip
+*.tar
+*.tar.gz

@@ -1,0 +1,19 @@
+# Flickr30k as a second training source: the arms `sync`, `pcmnet` and `repair`. The
+# `[selection]` settings are the COCO-read defaults, unchanged: a source is judged by its own size
+# and scores.
+
+[source]
+name = "flickr30k"
+
+[evaluation]
+# Flickr30k is the source's own benchmark; the fits are also decoded on the COCO test split after
+# every window (inference only).
+benchmarks = ["flickr30k", "coco"]
+
+[training]
+methods = ["sync", "pcmnet", "repair"]
+
+[audit]
+# Post hoc only. The pairs of all three arms are audited so that both training pools are
+# described; the panel sizes are the defaults.
+arms = ["sync", "pcmnet", "repair"]

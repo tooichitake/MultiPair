@@ -1,0 +1,11 @@
+\begin{tabular}{l cccc ccc}
+\toprule
+Variant & Re-rendered (\%) & Alignment gain & Pool images used (\%) & Largest reuse & COCO & Flickr30k & NoCaps \\
+\midrule
+\rowcolor{oursrow}MultiPair & 40 & 0.011 & 71.0 & 5 & 130.6 & 130.8 & 130.3 \\
+w/o reuse penalty & 40 & 0.009 & 71.0 & 5 & 136.6 & 136.8 & 136.3 \\
+Random selection & 40 & 0.015 & 76.0 & 6 & 138.6 & 138.8 & 138.3 \\
+All captions re-rendered & 100 & 0.013 & 71.0 & 4 & 140.6 & 140.8 & 140.3 \\
+SD v1.4 generator & 40 & 0.007 & 71.0 & 5 & \textbf{142.6} & \textbf{142.8} & \textbf{142.3} \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,985 @@
+{
+  "schema": "protocol-v1",
+  "study_id": "paper-l6-r22",
+  "written": "2026-11-20T22:10:42Z",
+  "source_identity": {
+    "git_head": "37ac170650c2c0f53c614d9cd617e578015f0324",
+    "git_dirty": false,
+    "source_tree_sha256": "5858fd4900f584e6640b723f67f7ab9ecd1ea106584e02ffdd9b5539c5ab5966",
+    "source_files": 265
+  },
+  "selection": {
+    "metric": "CIDEr",
+    "rule": "Per fit and per benchmark, the window with the highest CIDEr on the benchmark's evaluated split (the earliest of equal windows), with the benchmark's subsets and every other metric read at that window, and the mean over the seeds of the per-seed values as the number a table reports.",
+    "ties": "earliest window",
+    "subsets": "read at the window of their benchmark",
+    "metrics": "every metric at the CIDEr-chosen window",
+    "seeds": "mean over seeds of the per-seed values",
+    "validation_splits": "not used for any choice"
+  },
+  "checkpoints": {
+    "kept": [
+      "best window on the source's own benchmark",
+      "last window"
+    ],
+    "content": "weights only"
+  },
+  "statement": "The hyper-parameters of the profiles below were not chosen on a test split. Stage 05 checks, for every fit, the arms, seeds, windows, recipe, network, retrieval table, benchmarks and the settings of the pair and picture pipeline against these profiles.",
+  "profiles": {
+    "configs/coco.toml": {
+      "run": "coco",
+      "source": "coco",
+      "captioner": "pcmnet",
+      "precision": "bf16",
+      "arms": [
+        "sync",
+        "pcmnet",
+        "repair",
+        "repair_no_render",
+        "repair_argmax",
+        "repair_no_reuse",
+        "repair_random",
+        "repair_all",
+        "repair_sd14"
+      ],
+      "seeds": [
+        1234,
+        1235,
+        1236
+      ],
+      "windows": 16,
+      "budget_reference": "sync",
+      "recipe": {
+        "batch_size": 128,
+        "warmup_steps": 2500,
+        "adam_beta1": 0.6,
+        "adam_beta2": 0.996,
+        "adam_epsilon": 5e-09,
+        "beam_size": 3,
+        "max_length": 20,
+        "decode_batch_size": 512
+      },
+      "model": {},
+      "retrieval": {},
+      "metrics": [
+        "Bleu_1",
+        "Bleu_2",
+        "Bleu_3",
+        "Bleu_4",
+        "METEOR",
+        "ROUGE_L",
+        "CIDEr",
+        "SPICE"
+      ],
+      "extended_metrics": true,
+      "benchmarks": [
+        {
+          "name": "coco",
+          "split": "test",
+          "annotation_sha256": "2fd999220673258012acfb411a4e7e66af7d488050b2519b0badcc49b7600b8d",
+          "images": 5000,
+          "subsets": {}
+        },
+        {
+          "name": "flickr30k",
+          "split": "test",
+          "annotation_sha256": "db779ee2c5df40c25ff0eebeca464f6124b620cc4a9398650aea71fd1b53d4af",
+          "images": 1000,
+          "subsets": {}
+        },
+        {
+          "name": "nocaps",
+          "split": "validation",
+          "annotation_sha256": "2e8071fcd1fa512ce119b56c6fe6af2fc2105f25f0fffafe7032c8c9217c32f6",
+          "images": 4500,
+          "subsets": {
+            "in": 417,
+            "near": 2670,
+            "out": 1413
+          }
+        }
+      ],
+      "method_sections": {
+        "source": {
+          "name": "coco",
+          "pool": "released"
+        },
+        "models": {
+          "siglip_id": "timm/ViT-B-16-SigLIP2-256",
+          "siglip_revision": "fb14461786ff5cd7b18210817522546f28c7143a",
+          "clip_id": "openai/clip-vit-base-patch32",
+          "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+          "sbert_id": "sentence-transformers/all-MiniLM-L6-v2",
+          "sbert_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+        },
+        "sync": {
+          "forward_k": 15,
+          "reverse_k": 2,
+          "keep_ratio": 0.9,
+          "score_dtype": "float16",
+          "boundary_tolerance": 1e-06
+        },
+        "sd_pool": {
+          "backend": "sd14",
+          "model_id": "CompVis/stable-diffusion-v1-4",
+          "model_revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+          "scheduler": "DPMSolverMultistepScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 20,
+          "guidance_scale": 7.5,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "float16",
+          "batch_size": 4,
+          "max_sequence_length": 256,
+          "variant": "",
+          "max_attempts_per_caption": 3
+        },
+        "sd_pool_execution": {
+          "batch_size": 16,
+          "compile_denoiser": false,
+          "compile_vae": true,
+          "trim_text_encoder": false,
+          "transformer_variant": "bf16",
+          "transformer_repo": "",
+          "transformer_revision": "",
+          "transformer_file": "",
+          "denoiser_runtime": "tensorrt",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": false
+        },
+        "render": {
+          "backend": "flux2klein",
+          "model_id": "black-forest-labs/FLUX.2-klein-4B",
+          "model_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "scheduler": "FlowMatchEulerDiscreteScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 4,
+          "guidance_scale": 1.0,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "bfloat16",
+          "batch_size": 8,
+          "max_sequence_length": 256
+        },
+        "render_execution": {
+          "batch_size": 8,
+          "compile_denoiser": true,
+          "compile_vae": true,
+          "trim_text_encoder": true,
+          "transformer_variant": "fp8",
+          "transformer_repo": "black-forest-labs/FLUX.2-klein-4b-fp8",
+          "transformer_revision": "5b4408e59397a4a37ccb46afe426d8ed86379441",
+          "transformer_file": "flux-2-klein-4b-fp8.safetensors",
+          "denoiser_runtime": "torch",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": true
+        },
+        "redraw": {
+          "base_seed": 20261106
+        },
+        "selection": {
+          "pilot_size": 5000,
+          "pilot_seed": 7,
+          "tie_seed": 9,
+          "tie_scale": 1e-09,
+          "random_seed": 11,
+          "poor_match_share": 0.0737,
+          "poor_match_pool_share": 0.135,
+          "alpha_exponents": [
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5
+          ],
+          "num_quantiles": 1000,
+          "quantile_subsample": 200000,
+          "quantile_seed": 0,
+          "embedding_mean_rows": 20000,
+          "min_r2": 0.35,
+          "num_clusters": 500,
+          "num_components": 16,
+          "typicality_sample": 100000,
+          "typicality_seed": 0,
+          "kmeans_batch_size": 8192,
+          "kmeans_max_iter": 60,
+          "rare_word_shares": [
+            3.7e-05,
+            9.3e-06
+          ],
+          "poor_quantile": 0.3
+        }
+      },
+      "config_identity": "1f112670891e3a6ed42a461269e3e35e7c5e397456df86aa356ffcf834afd673"
+    },
+    "configs/coco-viecap.toml": {
+      "run": "coco",
+      "source": "coco",
+      "captioner": "viecap",
+      "precision": "bf16",
+      "arms": [
+        "sync",
+        "pcmnet",
+        "repair"
+      ],
+      "seeds": [
+        1234,
+        1235,
+        1236
+      ],
+      "windows": 16,
+      "budget_reference": "sync",
+      "recipe": {
+        "batch_size": 80,
+        "warmup_steps": 5000,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999,
+        "adam_epsilon": 1e-06,
+        "beam_size": 5,
+        "max_length": 64,
+        "decode_batch_size": 128,
+        "learning_rate": 2e-05,
+        "weight_decay": 0.0,
+        "gpt2_repo": "openai-community/gpt2",
+        "gpt2_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "mask_probability": 0.4,
+        "max_entities": 10,
+        "retrieval_top_k": 3,
+        "retrieval_temperature": 0.01
+      },
+      "model": {
+        "vocab_size": 50257,
+        "context_length": 1024,
+        "width": 768,
+        "depth": 12,
+        "heads": 12,
+        "dropout": 0.1,
+        "clip_dim": 512,
+        "prefix_tokens": 10,
+        "projector_layers": 8,
+        "projector_heads": 8,
+        "projector_mlp_ratio": 2
+      },
+      "retrieval": {
+        "coco": {
+          "vocabulary": "coco80",
+          "threshold": 0.4,
+          "search": "beam"
+        },
+        "flickr30k": {
+          "vocabulary": "vgoi",
+          "threshold": 0.2,
+          "search": "greedy"
+        },
+        "nocaps": {
+          "vocabulary": "vgoi",
+          "threshold": 0.2,
+          "search": "beam"
+        }
+      },
+      "metrics": [
+        "Bleu_1",
+        "Bleu_2",
+        "Bleu_3",
+        "Bleu_4",
+        "METEOR",
+        "ROUGE_L",
+        "CIDEr",
+        "SPICE"
+      ],
+      "extended_metrics": true,
+      "benchmarks": [
+        {
+          "name": "coco",
+          "split": "test",
+          "annotation_sha256": "2fd999220673258012acfb411a4e7e66af7d488050b2519b0badcc49b7600b8d",
+          "images": 5000,
+          "subsets": {}
+        },
+        {
+          "name": "flickr30k",
+          "split": "test",
+          "annotation_sha256": "db779ee2c5df40c25ff0eebeca464f6124b620cc4a9398650aea71fd1b53d4af",
+          "images": 1000,
+          "subsets": {}
+        },
+        {
+          "name": "nocaps",
+          "split": "validation",
+          "annotation_sha256": "2e8071fcd1fa512ce119b56c6fe6af2fc2105f25f0fffafe7032c8c9217c32f6",
+          "images": 4500,
+          "subsets": {
+            "in": 417,
+            "near": 2670,
+            "out": 1413
+          }
+        }
+      ],
+      "method_sections": {
+        "source": {
+          "name": "coco",
+          "pool": "released"
+        },
+        "models": {
+          "siglip_id": "timm/ViT-B-16-SigLIP2-256",
+          "siglip_revision": "fb14461786ff5cd7b18210817522546f28c7143a",
+          "clip_id": "openai/clip-vit-base-patch32",
+          "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+          "sbert_id": "sentence-transformers/all-MiniLM-L6-v2",
+          "sbert_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+        },
+        "sync": {
+          "forward_k": 15,
+          "reverse_k": 2,
+          "keep_ratio": 0.9,
+          "score_dtype": "float16",
+          "boundary_tolerance": 1e-06
+        },
+        "sd_pool": {
+          "backend": "sd14",
+          "model_id": "CompVis/stable-diffusion-v1-4",
+          "model_revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+          "scheduler": "DPMSolverMultistepScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 20,
+          "guidance_scale": 7.5,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "float16",
+          "batch_size": 4,
+          "max_sequence_length": 256,
+          "variant": "",
+          "max_attempts_per_caption": 3
+        },
+        "sd_pool_execution": {
+          "batch_size": 16,
+          "compile_denoiser": false,
+          "compile_vae": true,
+          "trim_text_encoder": false,
+          "transformer_variant": "bf16",
+          "transformer_repo": "",
+          "transformer_revision": "",
+          "transformer_file": "",
+          "denoiser_runtime": "tensorrt",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": false
+        },
+        "render": {
+          "backend": "flux2klein",
+          "model_id": "black-forest-labs/FLUX.2-klein-4B",
+          "model_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "scheduler": "FlowMatchEulerDiscreteScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 4,
+          "guidance_scale": 1.0,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "bfloat16",
+          "batch_size": 8,
+          "max_sequence_length": 256
+        },
+        "render_execution": {
+          "batch_size": 8,
+          "compile_denoiser": true,
+          "compile_vae": true,
+          "trim_text_encoder": true,
+          "transformer_variant": "fp8",
+          "transformer_repo": "black-forest-labs/FLUX.2-klein-4b-fp8",
+          "transformer_revision": "5b4408e59397a4a37ccb46afe426d8ed86379441",
+          "transformer_file": "flux-2-klein-4b-fp8.safetensors",
+          "denoiser_runtime": "torch",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": true
+        },
+        "redraw": {
+          "base_seed": 20261106
+        },
+        "selection": {
+          "pilot_size": 5000,
+          "pilot_seed": 7,
+          "tie_seed": 9,
+          "tie_scale": 1e-09,
+          "random_seed": 11,
+          "poor_match_share": 0.0737,
+          "poor_match_pool_share": 0.135,
+          "alpha_exponents": [
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5
+          ],
+          "num_quantiles": 1000,
+          "quantile_subsample": 200000,
+          "quantile_seed": 0,
+          "embedding_mean_rows": 20000,
+          "min_r2": 0.35,
+          "num_clusters": 500,
+          "num_components": 16,
+          "typicality_sample": 100000,
+          "typicality_seed": 0,
+          "kmeans_batch_size": 8192,
+          "kmeans_max_iter": 60,
+          "rare_word_shares": [
+            3.7e-05,
+            9.3e-06
+          ],
+          "poor_quantile": 0.3
+        }
+      },
+      "config_identity": "64917a2c0334d49100e6de7ed9f6fb86732f653b60869ed617dc724658a5c603"
+    },
+    "configs/flickr30k.toml": {
+      "run": "flickr30k",
+      "source": "flickr30k",
+      "captioner": "pcmnet",
+      "precision": "bf16",
+      "arms": [
+        "sync",
+        "pcmnet",
+        "repair"
+      ],
+      "seeds": [
+        1234,
+        1235,
+        1236
+      ],
+      "windows": 16,
+      "budget_reference": "sync",
+      "recipe": {
+        "batch_size": 128,
+        "warmup_steps": 2500,
+        "adam_beta1": 0.6,
+        "adam_beta2": 0.996,
+        "adam_epsilon": 5e-09,
+        "beam_size": 3,
+        "max_length": 20,
+        "decode_batch_size": 512
+      },
+      "model": {},
+      "retrieval": {},
+      "metrics": [
+        "Bleu_1",
+        "Bleu_2",
+        "Bleu_3",
+        "Bleu_4",
+        "METEOR",
+        "ROUGE_L",
+        "CIDEr",
+        "SPICE"
+      ],
+      "extended_metrics": true,
+      "benchmarks": [
+        {
+          "name": "flickr30k",
+          "split": "test",
+          "annotation_sha256": "db779ee2c5df40c25ff0eebeca464f6124b620cc4a9398650aea71fd1b53d4af",
+          "images": 1000,
+          "subsets": {}
+        },
+        {
+          "name": "coco",
+          "split": "test",
+          "annotation_sha256": "2fd999220673258012acfb411a4e7e66af7d488050b2519b0badcc49b7600b8d",
+          "images": 5000,
+          "subsets": {}
+        }
+      ],
+      "method_sections": {
+        "source": {
+          "name": "flickr30k",
+          "pool": "released"
+        },
+        "models": {
+          "siglip_id": "timm/ViT-B-16-SigLIP2-256",
+          "siglip_revision": "fb14461786ff5cd7b18210817522546f28c7143a",
+          "clip_id": "openai/clip-vit-base-patch32",
+          "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+          "sbert_id": "sentence-transformers/all-MiniLM-L6-v2",
+          "sbert_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+        },
+        "sync": {
+          "forward_k": 15,
+          "reverse_k": 2,
+          "keep_ratio": 0.9,
+          "score_dtype": "float16",
+          "boundary_tolerance": 1e-06
+        },
+        "sd_pool": {
+          "backend": "sd14",
+          "model_id": "CompVis/stable-diffusion-v1-4",
+          "model_revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+          "scheduler": "DPMSolverMultistepScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 20,
+          "guidance_scale": 7.5,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "float16",
+          "batch_size": 4,
+          "max_sequence_length": 256,
+          "variant": "",
+          "max_attempts_per_caption": 3
+        },
+        "sd_pool_execution": {
+          "batch_size": 16,
+          "compile_denoiser": false,
+          "compile_vae": true,
+          "trim_text_encoder": false,
+          "transformer_variant": "bf16",
+          "transformer_repo": "",
+          "transformer_revision": "",
+          "transformer_file": "",
+          "denoiser_runtime": "tensorrt",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": false
+        },
+        "render": {
+          "backend": "flux2klein",
+          "model_id": "black-forest-labs/FLUX.2-klein-4B",
+          "model_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "scheduler": "FlowMatchEulerDiscreteScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 4,
+          "guidance_scale": 1.0,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "bfloat16",
+          "batch_size": 8,
+          "max_sequence_length": 256
+        },
+        "render_execution": {
+          "batch_size": 8,
+          "compile_denoiser": true,
+          "compile_vae": true,
+          "trim_text_encoder": true,
+          "transformer_variant": "fp8",
+          "transformer_repo": "black-forest-labs/FLUX.2-klein-4b-fp8",
+          "transformer_revision": "5b4408e59397a4a37ccb46afe426d8ed86379441",
+          "transformer_file": "flux-2-klein-4b-fp8.safetensors",
+          "denoiser_runtime": "torch",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": true
+        },
+        "redraw": {
+          "base_seed": 20261106
+        },
+        "selection": {
+          "pilot_size": 5000,
+          "pilot_seed": 7,
+          "tie_seed": 9,
+          "tie_scale": 1e-09,
+          "random_seed": 11,
+          "poor_match_share": 0.0737,
+          "poor_match_pool_share": 0.135,
+          "alpha_exponents": [
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5
+          ],
+          "num_quantiles": 1000,
+          "quantile_subsample": 200000,
+          "quantile_seed": 0,
+          "embedding_mean_rows": 20000,
+          "min_r2": 0.35,
+          "num_clusters": 500,
+          "num_components": 16,
+          "typicality_sample": 100000,
+          "typicality_seed": 0,
+          "kmeans_batch_size": 8192,
+          "kmeans_max_iter": 60,
+          "rare_word_shares": [
+            3.7e-05,
+            9.3e-06
+          ],
+          "poor_quantile": 0.3
+        }
+      },
+      "config_identity": "b7f0a84e1300531ce9710949dd67cb01b16e4ddfea0ba63f283563d1035b48f3"
+    },
+    "configs/cc3m.toml": {
+      "run": "cc3m",
+      "source": "cc3m",
+      "captioner": "pcmnet",
+      "precision": "bf16",
+      "arms": [
+        "pcmnet",
+        "sync",
+        "repair"
+      ],
+      "seeds": [
+        1234,
+        1235,
+        1236
+      ],
+      "windows": 16,
+      "budget_reference": "sync",
+      "recipe": {
+        "batch_size": 128,
+        "warmup_steps": 2500,
+        "adam_beta1": 0.6,
+        "adam_beta2": 0.996,
+        "adam_epsilon": 5e-09,
+        "beam_size": 3,
+        "max_length": 20,
+        "decode_batch_size": 512
+      },
+      "model": {},
+      "retrieval": {},
+      "metrics": [
+        "Bleu_1",
+        "Bleu_2",
+        "Bleu_3",
+        "Bleu_4",
+        "METEOR",
+        "ROUGE_L",
+        "CIDEr",
+        "SPICE"
+      ],
+      "extended_metrics": true,
+      "benchmarks": [
+        {
+          "name": "coco",
+          "split": "test",
+          "annotation_sha256": "2fd999220673258012acfb411a4e7e66af7d488050b2519b0badcc49b7600b8d",
+          "images": 5000,
+          "subsets": {}
+        }
+      ],
+      "method_sections": {
+        "source": {
+          "name": "cc3m",
+          "pool": "generated"
+        },
+        "models": {
+          "siglip_id": "timm/ViT-B-16-SigLIP2-256",
+          "siglip_revision": "fb14461786ff5cd7b18210817522546f28c7143a",
+          "clip_id": "openai/clip-vit-base-patch32",
+          "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+          "sbert_id": "sentence-transformers/all-MiniLM-L6-v2",
+          "sbert_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+        },
+        "sync": {
+          "forward_k": 15,
+          "reverse_k": 2,
+          "keep_ratio": 0.9,
+          "score_dtype": "float16",
+          "boundary_tolerance": 1e-06
+        },
+        "sd_pool": {
+          "backend": "sd14",
+          "model_id": "CompVis/stable-diffusion-v1-4",
+          "model_revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+          "scheduler": "DPMSolverMultistepScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 20,
+          "guidance_scale": 7.5,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "float16",
+          "batch_size": 4,
+          "max_sequence_length": 256,
+          "variant": "",
+          "max_attempts_per_caption": 3
+        },
+        "sd_pool_execution": {
+          "batch_size": 16,
+          "compile_denoiser": false,
+          "compile_vae": true,
+          "trim_text_encoder": false,
+          "transformer_variant": "bf16",
+          "transformer_repo": "",
+          "transformer_revision": "",
+          "transformer_file": "",
+          "denoiser_runtime": "tensorrt",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": false
+        },
+        "render": {
+          "backend": "flux2klein",
+          "model_id": "black-forest-labs/FLUX.2-klein-4B",
+          "model_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "scheduler": "FlowMatchEulerDiscreteScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 4,
+          "guidance_scale": 1.0,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "bfloat16",
+          "batch_size": 8,
+          "max_sequence_length": 256
+        },
+        "render_execution": {
+          "batch_size": 8,
+          "compile_denoiser": true,
+          "compile_vae": true,
+          "trim_text_encoder": true,
+          "transformer_variant": "fp8",
+          "transformer_repo": "black-forest-labs/FLUX.2-klein-4b-fp8",
+          "transformer_revision": "5b4408e59397a4a37ccb46afe426d8ed86379441",
+          "transformer_file": "flux-2-klein-4b-fp8.safetensors",
+          "denoiser_runtime": "torch",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": true
+        },
+        "redraw": {
+          "base_seed": 20261106
+        },
+        "selection": {
+          "pilot_size": 5000,
+          "pilot_seed": 7,
+          "tie_seed": 9,
+          "tie_scale": 1e-09,
+          "random_seed": 11,
+          "poor_match_share": 0.0737,
+          "poor_match_pool_share": 0.135,
+          "alpha_exponents": [
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5
+          ],
+          "num_quantiles": 1000,
+          "quantile_subsample": 200000,
+          "quantile_seed": 0,
+          "embedding_mean_rows": 20000,
+          "min_r2": 0.35,
+          "num_clusters": 500,
+          "num_components": 16,
+          "typicality_sample": 100000,
+          "typicality_seed": 0,
+          "kmeans_batch_size": 8192,
+          "kmeans_max_iter": 60,
+          "rare_word_shares": [
+            3.7e-05,
+            9.3e-06
+          ],
+          "poor_quantile": 0.3
+        }
+      },
+      "config_identity": "07b65116c6ce4f82d083a448a818907a044e08a6db20d3b412c1cfa2d76178d5"
+    },
+    "configs/ss1m.toml": {
+      "run": "ss1m",
+      "source": "ss1m",
+      "captioner": "pcmnet",
+      "precision": "bf16",
+      "arms": [
+        "pcmnet",
+        "sync",
+        "repair"
+      ],
+      "seeds": [
+        1234,
+        1235,
+        1236
+      ],
+      "windows": 16,
+      "budget_reference": "sync",
+      "recipe": {
+        "batch_size": 128,
+        "warmup_steps": 2500,
+        "adam_beta1": 0.6,
+        "adam_beta2": 0.996,
+        "adam_epsilon": 5e-09,
+        "beam_size": 3,
+        "max_length": 20,
+        "decode_batch_size": 512
+      },
+      "model": {},
+      "retrieval": {},
+      "metrics": [
+        "Bleu_1",
+        "Bleu_2",
+        "Bleu_3",
+        "Bleu_4",
+        "METEOR",
+        "ROUGE_L",
+        "CIDEr",
+        "SPICE"
+      ],
+      "extended_metrics": true,
+      "benchmarks": [
+        {
+          "name": "coco",
+          "split": "test",
+          "annotation_sha256": "2fd999220673258012acfb411a4e7e66af7d488050b2519b0badcc49b7600b8d",
+          "images": 5000,
+          "subsets": {}
+        }
+      ],
+      "method_sections": {
+        "source": {
+          "name": "ss1m",
+          "pool": "generated"
+        },
+        "models": {
+          "siglip_id": "timm/ViT-B-16-SigLIP2-256",
+          "siglip_revision": "fb14461786ff5cd7b18210817522546f28c7143a",
+          "clip_id": "openai/clip-vit-base-patch32",
+          "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+          "sbert_id": "sentence-transformers/all-MiniLM-L6-v2",
+          "sbert_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+        },
+        "sync": {
+          "forward_k": 15,
+          "reverse_k": 2,
+          "keep_ratio": 0.9,
+          "score_dtype": "float16",
+          "boundary_tolerance": 1e-06
+        },
+        "sd_pool": {
+          "backend": "sd14",
+          "model_id": "CompVis/stable-diffusion-v1-4",
+          "model_revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+          "scheduler": "DPMSolverMultistepScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 20,
+          "guidance_scale": 7.5,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "float16",
+          "batch_size": 4,
+          "max_sequence_length": 256,
+          "variant": "",
+          "max_attempts_per_caption": 3
+        },
+        "sd_pool_execution": {
+          "batch_size": 16,
+          "compile_denoiser": false,
+          "compile_vae": true,
+          "trim_text_encoder": false,
+          "transformer_variant": "bf16",
+          "transformer_repo": "",
+          "transformer_revision": "",
+          "transformer_file": "",
+          "denoiser_runtime": "tensorrt",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": false
+        },
+        "render": {
+          "backend": "flux2klein",
+          "model_id": "black-forest-labs/FLUX.2-klein-4B",
+          "model_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "scheduler": "FlowMatchEulerDiscreteScheduler",
+          "width": 512,
+          "height": 512,
+          "num_inference_steps": 4,
+          "guidance_scale": 1.0,
+          "base_seed": 1234,
+          "device": "cuda",
+          "dtype": "bfloat16",
+          "batch_size": 8,
+          "max_sequence_length": 256
+        },
+        "render_execution": {
+          "batch_size": 8,
+          "compile_denoiser": true,
+          "compile_vae": true,
+          "trim_text_encoder": true,
+          "transformer_variant": "fp8",
+          "transformer_repo": "black-forest-labs/FLUX.2-klein-4b-fp8",
+          "transformer_revision": "5b4408e59397a4a37ccb46afe426d8ed86379441",
+          "transformer_file": "flux-2-klein-4b-fp8.safetensors",
+          "denoiser_runtime": "torch",
+          "tensorrt_workspace_gib": 4,
+          "safety_checker": true
+        },
+        "redraw": {
+          "base_seed": 20261106
+        },
+        "selection": {
+          "pilot_size": 5000,
+          "pilot_seed": 7,
+          "tie_seed": 9,
+          "tie_scale": 1e-09,
+          "random_seed": 11,
+          "poor_match_share": 0.0737,
+          "poor_match_pool_share": 0.135,
+          "alpha_exponents": [
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5
+          ],
+          "num_quantiles": 1000,
+          "quantile_subsample": 200000,
+          "quantile_seed": 0,
+          "embedding_mean_rows": 20000,
+          "min_r2": 0.35,
+          "num_clusters": 500,
+          "num_components": 16,
+          "typicality_sample": 100000,
+          "typicality_seed": 0,
+          "kmeans_batch_size": 8192,
+          "kmeans_max_iter": 60,
+          "rare_word_shares": [
+            3.7e-05,
+            9.3e-06
+          ],
+          "poor_quantile": 0.3
+        }
+      },
+      "config_identity": "db313f738f239b408af8b786d9eb218fa06d1d6fcfb35eedc4acc62397577015"
+    }
+  }
+}

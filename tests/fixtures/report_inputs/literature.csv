@@ -1,0 +1,246 @@
+table,group,order,label,indent,cite,venue,retrieval,captioner,setting,metric,value,source_table,source_page,note
+indomain,text_only,1,DeCap,0,decap,ICLR'23,0,,coco,BLEU-4,24.7,Table 2,7,
+indomain,text_only,1,DeCap,0,decap,ICLR'23,0,,coco,METEOR,25.0,Table 2,7,
+indomain,text_only,1,DeCap,0,decap,ICLR'23,0,,coco,CIDEr,91.2,Table 2,7,
+indomain,text_only,1,DeCap,0,decap,ICLR'23,0,,coco,SPICE,18.7,Table 2,7,
+indomain,text_only,1,DeCap,0,decap,ICLR'23,0,,flickr30k,BLEU-4,21.2,Table 2,7,
+indomain,text_only,1,DeCap,0,decap,ICLR'23,0,,flickr30k,METEOR,21.8,Table 2,7,
+indomain,text_only,1,DeCap,0,decap,ICLR'23,0,,flickr30k,CIDEr,56.7,Table 2,7,
+indomain,text_only,1,DeCap,0,decap,ICLR'23,0,,flickr30k,SPICE,15.2,Table 2,7,
+indomain,text_only,2,ViECap,0,viecap,ICCV'23,0,,coco,BLEU-4,27.2,Table 3,6,
+indomain,text_only,2,ViECap,0,viecap,ICCV'23,0,,coco,METEOR,24.8,Table 3,6,
+indomain,text_only,2,ViECap,0,viecap,ICCV'23,0,,coco,CIDEr,92.9,Table 3,6,
+indomain,text_only,2,ViECap,0,viecap,ICCV'23,0,,coco,SPICE,18.2,Table 3,6,
+indomain,text_only,2,ViECap,0,viecap,ICCV'23,0,,flickr30k,BLEU-4,21.4,Table 3,6,
+indomain,text_only,2,ViECap,0,viecap,ICCV'23,0,,flickr30k,METEOR,20.1,Table 3,6,
+indomain,text_only,2,ViECap,0,viecap,ICCV'23,0,,flickr30k,CIDEr,47.9,Table 3,6,
+indomain,text_only,2,ViECap,0,viecap,ICCV'23,0,,flickr30k,SPICE,13.6,Table 3,6,
+indomain,text_only,3,MeaCap-InvLM,0,meacap,CVPR'24,1,,coco,BLEU-4,27.2,Table 4,8,"the variant MeaCap-InvLM (Table 4), not the training-free or text-only-training variants of the main table"
+indomain,text_only,3,MeaCap-InvLM,0,meacap,CVPR'24,1,,coco,METEOR,25.3,Table 4,8,"the variant MeaCap-InvLM (Table 4), not the training-free or text-only-training variants of the main table"
+indomain,text_only,3,MeaCap-InvLM,0,meacap,CVPR'24,1,,coco,CIDEr,95.4,Table 4,8,"the variant MeaCap-InvLM (Table 4), not the training-free or text-only-training variants of the main table"
+indomain,text_only,3,MeaCap-InvLM,0,meacap,CVPR'24,1,,coco,SPICE,19.0,Table 4,8,"the variant MeaCap-InvLM (Table 4), not the training-free or text-only-training variants of the main table"
+indomain,text_only,3,MeaCap-InvLM,0,meacap,CVPR'24,1,,flickr30k,BLEU-4,22.3,Table 4,8,"the variant MeaCap-InvLM (Table 4), not the training-free or text-only-training variants of the main table"
+indomain,text_only,3,MeaCap-InvLM,0,meacap,CVPR'24,1,,flickr30k,METEOR,22.3,Table 4,8,"the variant MeaCap-InvLM (Table 4), not the training-free or text-only-training variants of the main table"
+indomain,text_only,3,MeaCap-InvLM,0,meacap,CVPR'24,1,,flickr30k,CIDEr,59.4,Table 4,8,"the variant MeaCap-InvLM (Table 4), not the training-free or text-only-training variants of the main table"
+indomain,text_only,3,MeaCap-InvLM,0,meacap,CVPR'24,1,,flickr30k,SPICE,15.6,Table 4,8,"the variant MeaCap-InvLM (Table 4), not the training-free or text-only-training variants of the main table"
+indomain,text_only,4,IFCap,0,ifcap,EMNLP'24,1,,coco,BLEU-4,30.8,Table 1,6,
+indomain,text_only,4,IFCap,0,ifcap,EMNLP'24,1,,coco,METEOR,26.7,Table 1,6,
+indomain,text_only,4,IFCap,0,ifcap,EMNLP'24,1,,coco,CIDEr,108.0,Table 1,6,
+indomain,text_only,4,IFCap,0,ifcap,EMNLP'24,1,,coco,SPICE,20.3,Table 1,6,
+indomain,text_only,4,IFCap,0,ifcap,EMNLP'24,1,,flickr30k,BLEU-4,23.5,Table 1,6,
+indomain,text_only,4,IFCap,0,ifcap,EMNLP'24,1,,flickr30k,METEOR,23.0,Table 1,6,
+indomain,text_only,4,IFCap,0,ifcap,EMNLP'24,1,,flickr30k,CIDEr,64.4,Table 1,6,
+indomain,text_only,4,IFCap,0,ifcap,EMNLP'24,1,,flickr30k,SPICE,17.0,Table 1,6,
+indomain,synthetic,5,ICSD,0,icsd,AAAI'24,0,,coco,BLEU-4,29.9,Table 1,6,
+indomain,synthetic,5,ICSD,0,icsd,AAAI'24,0,,coco,METEOR,25.4,Table 1,6,
+indomain,synthetic,5,ICSD,0,icsd,AAAI'24,0,,coco,ROUGE-L,52.7,Table 1,6,
+indomain,synthetic,5,ICSD,0,icsd,AAAI'24,0,,coco,CIDEr,96.6,Table 1,6,
+indomain,synthetic,5,ICSD,0,icsd,AAAI'24,0,,flickr30k,BLEU-4,25.2,Table 1,6,
+indomain,synthetic,5,ICSD,0,icsd,AAAI'24,0,,flickr30k,METEOR,20.6,Table 1,6,
+indomain,synthetic,5,ICSD,0,icsd,AAAI'24,0,,flickr30k,ROUGE-L,46.7,Table 1,6,
+indomain,synthetic,5,ICSD,0,icsd,AAAI'24,0,,flickr30k,CIDEr,54.3,Table 1,6,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,coco,BLEU-4,29.9,Table 1,5,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,coco,METEOR,25.8,Table 1,5,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,coco,ROUGE-L,53.2,Table 1,5,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,coco,CIDEr,101.1,Table 1,5,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,coco,SPICE,19.3,Table 1,5,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,flickr30k,BLEU-4,22.3,Table 1,5,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,flickr30k,METEOR,22.4,Table 1,5,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,flickr30k,ROUGE-L,47.3,Table 1,5,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,flickr30k,CIDEr,56.6,Table 1,5,
+indomain,synthetic,6,SynTIC,0,syntic,AAAI'24,0,,flickr30k,SPICE,16.6,Table 1,5,
+indomain,synthetic,7,SaCap,0,sacap,KBS'25,0,,coco,BLEU-4,31.0,Table 1,5,"values of SaCap as reported in Table 1 of ReCap (arXiv 2608.00994), group with retrieval; SaCap's own paper was not accessible; SaCap retrieves object phrases, not captions, at inference"
+indomain,synthetic,7,SaCap,0,sacap,KBS'25,0,,coco,METEOR,25.9,Table 1,5,"values of SaCap as reported in Table 1 of ReCap (arXiv 2608.00994), group with retrieval; SaCap's own paper was not accessible; SaCap retrieves object phrases, not captions, at inference"
+indomain,synthetic,7,SaCap,0,sacap,KBS'25,0,,coco,CIDEr,104.2,Table 1,5,"values of SaCap as reported in Table 1 of ReCap (arXiv 2608.00994), group with retrieval; SaCap's own paper was not accessible; SaCap retrieves object phrases, not captions, at inference"
+indomain,synthetic,7,SaCap,0,sacap,KBS'25,0,,coco,SPICE,19.7,Table 1,5,"values of SaCap as reported in Table 1 of ReCap (arXiv 2608.00994), group with retrieval; SaCap's own paper was not accessible; SaCap retrieves object phrases, not captions, at inference"
+indomain,synthetic,7,SaCap,0,sacap,KBS'25,0,,flickr30k,BLEU-4,27.1,Table 1,5,"values of SaCap as reported in Table 1 of ReCap (arXiv 2608.00994), group with retrieval; SaCap's own paper was not accessible; SaCap retrieves object phrases, not captions, at inference"
+indomain,synthetic,7,SaCap,0,sacap,KBS'25,0,,flickr30k,METEOR,22.4,Table 1,5,"values of SaCap as reported in Table 1 of ReCap (arXiv 2608.00994), group with retrieval; SaCap's own paper was not accessible; SaCap retrieves object phrases, not captions, at inference"
+indomain,synthetic,7,SaCap,0,sacap,KBS'25,0,,flickr30k,CIDEr,64.3,Table 1,5,"values of SaCap as reported in Table 1 of ReCap (arXiv 2608.00994), group with retrieval; SaCap's own paper was not accessible; SaCap retrieves object phrases, not captions, at inference"
+indomain,synthetic,7,SaCap,0,sacap,KBS'25,0,,flickr30k,SPICE,15.9,Table 1,5,"values of SaCap as reported in Table 1 of ReCap (arXiv 2608.00994), group with retrieval; SaCap's own paper was not accessible; SaCap retrieves object phrases, not captions, at inference"
+indomain,synthetic,8,NES,0,nes,AAAI'26,1,,coco,BLEU-4,30.8,Table 1,5,
+indomain,synthetic,8,NES,0,nes,AAAI'26,1,,coco,METEOR,26.8,Table 1,5,
+indomain,synthetic,8,NES,0,nes,AAAI'26,1,,coco,CIDEr,109.9,Table 1,5,
+indomain,synthetic,8,NES,0,nes,AAAI'26,1,,coco,SPICE,20.6,Table 1,5,
+indomain,synthetic,8,NES,0,nes,AAAI'26,1,,flickr30k,BLEU-4,24.3,Table 1,5,
+indomain,synthetic,8,NES,0,nes,AAAI'26,1,,flickr30k,METEOR,22.1,Table 1,5,
+indomain,synthetic,8,NES,0,nes,AAAI'26,1,,flickr30k,CIDEr,66.8,Table 1,5,
+indomain,synthetic,8,NES,0,nes,AAAI'26,1,,flickr30k,SPICE,15.9,Table 1,5,
+indomain,synthetic,9,ReCap,0,recap,MM'26,1,,coco,BLEU-4,31.3,Table 1,5,
+indomain,synthetic,9,ReCap,0,recap,MM'26,1,,coco,METEOR,26.8,Table 1,5,
+indomain,synthetic,9,ReCap,0,recap,MM'26,1,,coco,CIDEr,110.5,Table 1,5,
+indomain,synthetic,9,ReCap,0,recap,MM'26,1,,coco,SPICE,20.4,Table 1,5,
+indomain,synthetic,9,ReCap,0,recap,MM'26,1,,flickr30k,BLEU-4,24.1,Table 1,5,
+indomain,synthetic,9,ReCap,0,recap,MM'26,1,,flickr30k,METEOR,23.1,Table 1,5,
+indomain,synthetic,9,ReCap,0,recap,MM'26,1,,flickr30k,CIDEr,65.2,Table 1,5,
+indomain,synthetic,9,ReCap,0,recap,MM'26,1,,flickr30k,SPICE,17.4,Table 1,5,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,coco,BLEU-4,31.5,Table 1,10,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,coco,METEOR,25.9,Table 1,10,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,coco,ROUGE-L,53.9,Table 1,10,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,coco,CIDEr,103.8,Table 1,10,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,coco,SPICE,19.7,Table 1,10,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,flickr30k,BLEU-4,26.9,Table 1,10,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,flickr30k,METEOR,23.0,Table 1,10,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,flickr30k,ROUGE-L,50.1,Table 1,10,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,flickr30k,CIDEr,61.3,Table 1,10,
+indomain,synthetic,10,PCM-Net,0,pcmnet,ECCV'24,0,,flickr30k,SPICE,16.8,Table 1,10,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,coco,BLEU-4,33.6,Table 1,5,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,coco,METEOR,26.7,Table 1,5,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,coco,ROUGE-L,55.3,Table 1,5,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,coco,CIDEr,112.0,Table 1,5,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,coco,SPICE,20.5,Table 1,5,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,flickr30k,BLEU-4,28.2,Table 1,5,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,flickr30k,METEOR,23.4,Table 1,5,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,flickr30k,ROUGE-L,50.5,Table 1,5,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,flickr30k,CIDEr,65.8,Table 1,5,
+indomain,synthetic,12,SynC,1,sync,MM'25,0,PCM-Net,flickr30k,SPICE,17.1,Table 1,5,
+crossdomain,text_only,1,DeCap,0,decap,,0,,coco2flickr,BLEU-4,16.3,Table 3,8,
+crossdomain,text_only,1,DeCap,0,decap,,0,,coco2flickr,METEOR,17.9,Table 3,8,
+crossdomain,text_only,1,DeCap,0,decap,,0,,coco2flickr,CIDEr,35.7,Table 3,8,
+crossdomain,text_only,1,DeCap,0,decap,,0,,coco2flickr,SPICE,11.1,Table 3,8,
+crossdomain,text_only,1,DeCap,0,decap,,0,,flickr2coco,BLEU-4,12.1,Table 3,8,
+crossdomain,text_only,1,DeCap,0,decap,,0,,flickr2coco,METEOR,18.0,Table 3,8,
+crossdomain,text_only,1,DeCap,0,decap,,0,,flickr2coco,CIDEr,44.4,Table 3,8,
+crossdomain,text_only,1,DeCap,0,decap,,0,,flickr2coco,SPICE,10.9,Table 3,8,
+crossdomain,text_only,1,DeCap,0,decap,,0,,nocaps_in,CIDEr,65.2,Table 7,15,
+crossdomain,text_only,1,DeCap,0,decap,,0,,nocaps_near,CIDEr,47.8,Table 7,15,
+crossdomain,text_only,1,DeCap,0,decap,,0,,nocaps_out,CIDEr,25.8,Table 7,15,
+crossdomain,text_only,1,DeCap,0,decap,,0,,nocaps_all,CIDEr,45.9,Table 7,15,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,coco2flickr,BLEU-4,17.4,Table 2,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,coco2flickr,METEOR,18.0,Table 2,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,coco2flickr,CIDEr,38.4,Table 2,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,coco2flickr,SPICE,11.2,Table 2,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,flickr2coco,BLEU-4,12.6,Table 2,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,flickr2coco,METEOR,19.3,Table 2,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,flickr2coco,CIDEr,54.2,Table 2,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,flickr2coco,SPICE,12.5,Table 2,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,nocaps_in,CIDEr,61.1,Table 1,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,nocaps_near,CIDEr,64.3,Table 1,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,nocaps_out,CIDEr,65.0,Table 1,5,
+crossdomain,text_only,2,ViECap,0,viecap,,0,,nocaps_all,CIDEr,66.2,Table 1,5,
+crossdomain,text_only,3,MeaCap-InvLM,0,meacap,,1,,coco2flickr,BLEU-4,18.5,Table 4,8,"the variant MeaCap-InvLM (Table 4, p. 8), not the training-free or text-only-training variants of the main table; NoCaps not reported for this variant"
+crossdomain,text_only,3,MeaCap-InvLM,0,meacap,,1,,coco2flickr,METEOR,19.5,Table 4,8,"the variant MeaCap-InvLM (Table 4, p. 8), not the training-free or text-only-training variants of the main table; NoCaps not reported for this variant"
+crossdomain,text_only,3,MeaCap-InvLM,0,meacap,,1,,coco2flickr,CIDEr,43.9,Table 4,8,"the variant MeaCap-InvLM (Table 4, p. 8), not the training-free or text-only-training variants of the main table; NoCaps not reported for this variant"
+crossdomain,text_only,3,MeaCap-InvLM,0,meacap,,1,,coco2flickr,SPICE,12.8,Table 4,8,"the variant MeaCap-InvLM (Table 4, p. 8), not the training-free or text-only-training variants of the main table; NoCaps not reported for this variant"
+crossdomain,text_only,3,MeaCap-InvLM,0,meacap,,1,,flickr2coco,BLEU-4,13.1,Table 4,8,"the variant MeaCap-InvLM (Table 4, p. 8), not the training-free or text-only-training variants of the main table; NoCaps not reported for this variant"
+crossdomain,text_only,3,MeaCap-InvLM,0,meacap,,1,,flickr2coco,METEOR,19.7,Table 4,8,"the variant MeaCap-InvLM (Table 4, p. 8), not the training-free or text-only-training variants of the main table; NoCaps not reported for this variant"
+crossdomain,text_only,3,MeaCap-InvLM,0,meacap,,1,,flickr2coco,CIDEr,56.4,Table 4,8,"the variant MeaCap-InvLM (Table 4, p. 8), not the training-free or text-only-training variants of the main table; NoCaps not reported for this variant"
+crossdomain,text_only,3,MeaCap-InvLM,0,meacap,,1,,flickr2coco,SPICE,13.2,Table 4,8,"the variant MeaCap-InvLM (Table 4, p. 8), not the training-free or text-only-training variants of the main table; NoCaps not reported for this variant"
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,coco2flickr,BLEU-4,17.8,Table 2,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,coco2flickr,METEOR,19.4,Table 2,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,coco2flickr,CIDEr,47.5,Table 2,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,coco2flickr,SPICE,12.7,Table 2,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,flickr2coco,BLEU-4,14.7,Table 2,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,flickr2coco,METEOR,20.4,Table 2,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,flickr2coco,CIDEr,60.7,Table 2,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,flickr2coco,SPICE,13.6,Table 2,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,nocaps_in,CIDEr,70.1,Table 3,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,nocaps_near,CIDEr,72.5,Table 3,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,nocaps_out,CIDEr,72.1,Table 3,6,the variant without entity filtering (IFCap*)
+crossdomain,text_only,4,IFCap,0,ifcap,,1,,nocaps_all,CIDEr,74.0,Table 3,6,the variant without entity filtering (IFCap*)
+crossdomain,synthetic,5,SynTIC,0,syntic,,0,,coco2flickr,BLEU-4,17.9,Table 2,5,
+crossdomain,synthetic,5,SynTIC,0,syntic,,0,,coco2flickr,METEOR,18.6,Table 2,5,
+crossdomain,synthetic,5,SynTIC,0,syntic,,0,,coco2flickr,CIDEr,38.4,Table 2,5,
+crossdomain,synthetic,5,SynTIC,0,syntic,,0,,coco2flickr,SPICE,11.9,Table 2,5,
+crossdomain,synthetic,5,SynTIC,0,syntic,,0,,flickr2coco,BLEU-4,14.6,Table 2,5,
+crossdomain,synthetic,5,SynTIC,0,syntic,,0,,flickr2coco,METEOR,19.4,Table 2,5,
+crossdomain,synthetic,5,SynTIC,0,syntic,,0,,flickr2coco,CIDEr,47.0,Table 2,5,
+crossdomain,synthetic,5,SynTIC,0,syntic,,0,,flickr2coco,SPICE,11.9,Table 2,5,
+crossdomain,synthetic,6,NES,0,nes,,1,,coco2flickr,BLEU-4,18.8,Table 2,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,coco2flickr,METEOR,20.0,Table 2,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,coco2flickr,CIDEr,52.3,Table 2,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,coco2flickr,SPICE,13.7,Table 2,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,flickr2coco,BLEU-4,17.3,Table 2,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,flickr2coco,METEOR,20.7,Table 2,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,flickr2coco,CIDEr,69.9,Table 2,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,flickr2coco,SPICE,15.0,Table 2,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,nocaps_in,CIDEr,74.7,Table 3,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,nocaps_near,CIDEr,75.4,Table 3,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,nocaps_out,CIDEr,72.6,Table 3,6,
+crossdomain,synthetic,6,NES,0,nes,,1,,nocaps_all,CIDEr,76.2,Table 3,6,
+crossdomain,synthetic,7,ReCap,0,recap,,0,,coco2flickr,BLEU-4,18.3,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,coco2flickr,METEOR,18.6,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,coco2flickr,CIDEr,41.5,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,coco2flickr,SPICE,12.2,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,flickr2coco,BLEU-4,14.8,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,flickr2coco,METEOR,18.3,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,flickr2coco,CIDEr,49.9,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,flickr2coco,SPICE,12.0,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,nocaps_in,CIDEr,68.4,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,nocaps_near,CIDEr,63.1,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,nocaps_out,CIDEr,43.3,Table 3,6,the variant without retrieval
+crossdomain,synthetic,7,ReCap,0,recap,,0,,nocaps_all,CIDEr,58.9,Table 3,6,the variant without retrieval
+crossdomain,synthetic,8,PCM-Net,0,pcmnet,,0,,coco2flickr,BLEU-4,20.8,Table 2,11,
+crossdomain,synthetic,8,PCM-Net,0,pcmnet,,0,,coco2flickr,METEOR,19.2,Table 2,11,
+crossdomain,synthetic,8,PCM-Net,0,pcmnet,,0,,coco2flickr,CIDEr,45.5,Table 2,11,
+crossdomain,synthetic,8,PCM-Net,0,pcmnet,,0,,coco2flickr,SPICE,12.9,Table 2,11,
+crossdomain,synthetic,8,PCM-Net,0,pcmnet,,0,,flickr2coco,BLEU-4,17.1,Table 2,11,
+crossdomain,synthetic,8,PCM-Net,0,pcmnet,,0,,flickr2coco,METEOR,19.6,Table 2,11,
+crossdomain,synthetic,8,PCM-Net,0,pcmnet,,0,,flickr2coco,CIDEr,54.9,Table 2,11,
+crossdomain,synthetic,8,PCM-Net,0,pcmnet,,0,,flickr2coco,SPICE,12.8,Table 2,11,
+crossdomain,synthetic,9,SynC,1,sync,,0,PCM-Net,coco2flickr,BLEU-4,22.4,Table 2,5,
+crossdomain,synthetic,9,SynC,1,sync,,0,PCM-Net,coco2flickr,METEOR,20.0,Table 2,5,
+crossdomain,synthetic,9,SynC,1,sync,,0,PCM-Net,coco2flickr,CIDEr,49.5,Table 2,5,
+crossdomain,synthetic,9,SynC,1,sync,,0,PCM-Net,coco2flickr,SPICE,13.4,Table 2,5,
+crossdomain,synthetic,9,SynC,1,sync,,0,PCM-Net,flickr2coco,BLEU-4,18.4,Table 2,5,
+crossdomain,synthetic,9,SynC,1,sync,,0,PCM-Net,flickr2coco,METEOR,20.0,Table 2,5,
+crossdomain,synthetic,9,SynC,1,sync,,0,PCM-Net,flickr2coco,CIDEr,58.4,Table 2,5,
+crossdomain,synthetic,9,SynC,1,sync,,0,PCM-Net,flickr2coco,SPICE,13.4,Table 2,5,
+crossdomain,synthetic,10,SYN-ViECap + SynC,0,sync,,0,SYN-ViECap,nocaps_in,CIDEr,65.7,Table 3,5,SynC reports NoCaps only with the SYN-ViECap captioner
+crossdomain,synthetic,10,SYN-ViECap + SynC,0,sync,,0,SYN-ViECap,nocaps_near,CIDEr,71.2,Table 3,5,SynC reports NoCaps only with the SYN-ViECap captioner
+crossdomain,synthetic,10,SYN-ViECap + SynC,0,sync,,0,SYN-ViECap,nocaps_out,CIDEr,71.6,Table 3,5,SynC reports NoCaps only with the SYN-ViECap captioner
+crossdomain,synthetic,10,SYN-ViECap + SynC,0,sync,,0,SYN-ViECap,nocaps_all,CIDEr,72.7,Table 3,5,SynC reports NoCaps only with the SYN-ViECap captioner
+sources,text_only,1,DeCap,0,decap,,0,,cc3m2coco,BLEU-4,8.8,Table 1,6,trained on the full corpus of the source
+sources,text_only,1,DeCap,0,decap,,0,,cc3m2coco,METEOR,16.0,Table 1,6,trained on the full corpus of the source
+sources,text_only,1,DeCap,0,decap,,0,,cc3m2coco,CIDEr,42.1,Table 1,6,trained on the full corpus of the source
+sources,text_only,1,DeCap,0,decap,,0,,cc3m2coco,SPICE,10.9,Table 1,6,trained on the full corpus of the source
+sources,text_only,1,DeCap,0,decap,,0,,ss1m2coco,BLEU-4,8.9,Table 1,6,"trained on the SS1M captions of at most 15 words (978,662 of 2,322,628 sentences)"
+sources,text_only,1,DeCap,0,decap,,0,,ss1m2coco,METEOR,17.5,Table 1,6,"trained on the SS1M captions of at most 15 words (978,662 of 2,322,628 sentences)"
+sources,text_only,1,DeCap,0,decap,,0,,ss1m2coco,CIDEr,50.6,Table 1,6,"trained on the SS1M captions of at most 15 words (978,662 of 2,322,628 sentences)"
+sources,text_only,1,DeCap,0,decap,,0,,ss1m2coco,SPICE,13.1,Table 1,6,"trained on the SS1M captions of at most 15 words (978,662 of 2,322,628 sentences)"
+sources,synthetic,2,ICSD,0,icsd,,0,,ss1m2coco,BLEU-4,13.6,Table 2,6,SS1M captions of at most 15 words; trained on multi-context images drawn from LLM-summarised groups of captions
+sources,synthetic,2,ICSD,0,icsd,,0,,ss1m2coco,METEOR,18.3,Table 2,6,SS1M captions of at most 15 words; trained on multi-context images drawn from LLM-summarised groups of captions
+sources,synthetic,2,ICSD,0,icsd,,0,,ss1m2coco,ROUGE-L,38.0,Table 2,6,SS1M captions of at most 15 words; trained on multi-context images drawn from LLM-summarised groups of captions
+sources,synthetic,2,ICSD,0,icsd,,0,,ss1m2coco,CIDEr,54.2,Table 2,6,SS1M captions of at most 15 words; trained on multi-context images drawn from LLM-summarised groups of captions
+sources,synthetic,3,SynTIC,0,syntic,,0,,ss1m2coco,BLEU-4,13.3,Table 3,5,"trained on the SS1M captions of at most 15 words (978,662 of 2,322,628 sentences)"
+sources,synthetic,3,SynTIC,0,syntic,,0,,ss1m2coco,METEOR,17.6,Table 3,5,"trained on the SS1M captions of at most 15 words (978,662 of 2,322,628 sentences)"
+sources,synthetic,3,SynTIC,0,syntic,,0,,ss1m2coco,ROUGE-L,36.7,Table 3,5,"trained on the SS1M captions of at most 15 words (978,662 of 2,322,628 sentences)"
+sources,synthetic,3,SynTIC,0,syntic,,0,,ss1m2coco,CIDEr,55.6,Table 3,5,"trained on the SS1M captions of at most 15 words (978,662 of 2,322,628 sentences)"
+sources,synthetic,3,SynTIC,0,syntic,,0,,ss1m2coco,SPICE,13.3,Table 3,5,"trained on the SS1M captions of at most 15 words (978,662 of 2,322,628 sentences)"
+sources,synthetic,4,PCM-Net,0,sync,,0,,cc3m2coco,BLEU-4,9.6,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,4,PCM-Net,0,sync,,0,,cc3m2coco,METEOR,14.0,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,4,PCM-Net,0,sync,,0,,cc3m2coco,ROUGE-L,34.7,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,4,PCM-Net,0,sync,,0,,cc3m2coco,CIDEr,41.3,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,4,PCM-Net,0,sync,,0,,cc3m2coco,SPICE,10.1,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,4,PCM-Net,0,sync,,0,,ss1m2coco,BLEU-4,10.7,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,4,PCM-Net,0,sync,,0,,ss1m2coco,METEOR,13.4,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,4,PCM-Net,0,sync,,0,,ss1m2coco,ROUGE-L,29.9,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,4,PCM-Net,0,sync,,0,,ss1m2coco,CIDEr,47.5,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,4,PCM-Net,0,sync,,0,,ss1m2coco,SPICE,11.3,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,cc3m2coco,BLEU-4,11.0,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,cc3m2coco,METEOR,15.3,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,cc3m2coco,ROUGE-L,36.9,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,cc3m2coco,CIDEr,47.7,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,cc3m2coco,SPICE,11.3,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,ss1m2coco,BLEU-4,11.3,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,ss1m2coco,METEOR,14.2,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,ss1m2coco,ROUGE-L,30.9,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,ss1m2coco,CIDEr,49.1,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+sources,synthetic,5,SynC,1,sync,,0,PCM-Net,ss1m2coco,SPICE,11.3,Table 4,5,"ViT-L/14; 200k randomly sampled captions per source, baseline trained by the authors of SynC"
+viecap,all,1,SYN-ViECap,0,sync,,0,,coco,BLEU-4,26.3,Table 7,7,SynC Table 7: ViECap trained on the pairs of PCM-Net; the table does not name the image encoder
+viecap,all,1,SYN-ViECap,0,sync,,0,,coco,METEOR,24.1,Table 7,7,SynC Table 7: ViECap trained on the pairs of PCM-Net; the table does not name the image encoder
+viecap,all,1,SYN-ViECap,0,sync,,0,,coco,ROUGE-L,49.9,Table 7,7,SynC Table 7: ViECap trained on the pairs of PCM-Net; the table does not name the image encoder
+viecap,all,1,SYN-ViECap,0,sync,,0,,coco,CIDEr,91.4,Table 7,7,SynC Table 7: ViECap trained on the pairs of PCM-Net; the table does not name the image encoder
+viecap,all,1,SYN-ViECap,0,sync,,0,,coco,SPICE,17.9,Table 7,7,SynC Table 7: ViECap trained on the pairs of PCM-Net; the table does not name the image encoder
+viecap,all,1,SYN-ViECap,0,sync,,0,,nocaps_all,CIDEr,70.5,Table 3,5,SynC Table 3: Entire; SynC reports NoCaps only with the SYN-ViECap captioner
+viecap,all,1,SYN-ViECap,0,sync,,0,,nocaps_all,SPICE,10.0,Table 3,5,SynC Table 3: Entire; SynC reports NoCaps only with the SYN-ViECap captioner
+viecap,all,2,SynC,1,sync,,0,SYN-ViECap,coco,BLEU-4,27.7,Table 7,7,SynC Table 7: ViECap trained on the pairs refined by SynC; the table does not name the image encoder
+viecap,all,2,SynC,1,sync,,0,SYN-ViECap,coco,METEOR,24.8,Table 7,7,SynC Table 7: ViECap trained on the pairs refined by SynC; the table does not name the image encoder
+viecap,all,2,SynC,1,sync,,0,SYN-ViECap,coco,ROUGE-L,51.6,Table 7,7,SynC Table 7: ViECap trained on the pairs refined by SynC; the table does not name the image encoder
+viecap,all,2,SynC,1,sync,,0,SYN-ViECap,coco,CIDEr,96.4,Table 7,7,SynC Table 7: ViECap trained on the pairs refined by SynC; the table does not name the image encoder
+viecap,all,2,SynC,1,sync,,0,SYN-ViECap,coco,SPICE,18.5,Table 7,7,SynC Table 7: ViECap trained on the pairs refined by SynC; the table does not name the image encoder
+viecap,all,2,SynC,1,sync,,0,SYN-ViECap,nocaps_all,CIDEr,72.7,Table 3,5,SynC Table 3: Entire; SynC reports NoCaps only with the SYN-ViECap captioner
+viecap,all,2,SynC,1,sync,,0,SYN-ViECap,nocaps_all,SPICE,10.1,Table 3,5,SynC Table 3: Entire; SynC reports NoCaps only with the SYN-ViECap captioner
+text,all,215,PCM-Net,0,pcmnet,,0,,recipe,batch_size,32,Section 4.1,9-10,the original recipe of PCM-Net
+text,all,216,PCM-Net,0,pcmnet,,0,,recipe,warmup_steps,10000,Section 4.1,9-10,the original recipe of PCM-Net
+text,all,217,PCM-Net,0,pcmnet,,0,,recipe,epochs,12,Section 4.1,9-10,the original recipe of PCM-Net
+text,all,218,SYN-ViECap,0,viecap,,0,,recipe,epochs,15,Released script,scripts/train_coco.sh,the training length of the ViECap release

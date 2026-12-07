@@ -1,0 +1,17 @@
+\begin{tabular}{l@{\hspace{8pt}}c@{\hspace{8pt}}c@{\hspace{14pt}}c@{\hspace{8pt}}c}
+\toprule
+ & \multicolumn{2}{c}{Baseline} & \multicolumn{2}{c}{SynC} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Setting & Reported & Reproduced & Reported & Reproduced \\
+\midrule
+\multicolumn{5}{l}{\textit{PCM-Net}} \\
+COCO $\Rightarrow$ COCO & 36.0 & 124.6 & 38.1 & 126.6 \\
+COCO $\Rightarrow$ Flickr30k & 23.8 & 124.8 & 25.4 & 126.8 \\
+Flickr30k $\Rightarrow$ Flickr30k & 31.4 & 123.9 & 32.7 & 125.9 \\
+Flickr30k $\Rightarrow$ COCO & 20.1 & 123.5 & 21.4 & 125.5 \\
+\midrule
+\multicolumn{5}{l}{\textit{SYN-ViECap}} \\
+COCO $\Rightarrow$ COCO & 30.8 & 94.6 & 32.2 & 96.6 \\
+COCO $\Rightarrow$ NoCaps & 70.5 & 94.3 & 72.7 & 96.3 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,36 @@
+# COCO is the source the dataclass defaults describe: the profile lists only what differs from them.
+# The arm ids are labels; tables and figures show the titles of the arm registry (`registry.py`).
+
+[evaluation]
+# Every fit is decoded on three benchmarks after every window. The first is the source's own: its
+# CIDEr on its evaluated split chooses the kept best checkpoint, and stage 06 reads each benchmark
+# at the window its own CIDEr picks.
+benchmarks = ["coco", "flickr30k", "nocaps"]
+
+[training]
+# The order of the arms is the order of the runs (one GPU job at a time): the two baselines, the
+# main arm, the arms that each change one component of it, and last the arm that draws its
+# pictures with SD1.4 before it trains. The other training sources train `pcmnet`, `sync` and
+# `repair` only.
+methods = [
+    "sync",
+    "pcmnet",
+    "repair",
+    "repair_no_render",
+    "repair_argmax",
+    "repair_no_reuse",
+    "repair_random",
+    "repair_all",
+    "repair_sd14",
+]
+
+[audit]
+# Post hoc only: no decision reads it. Q-Judger rates a sample of each arm's pairs and of its
+# render pairs, once per distinct (caption, image) pair of the source; the blind human export is
+# shuffled, so any prefix of it is a random sample. The two baselines and the main arm are audited,
+# in this order: the main arm's pairs are also compared with the pairs of the arm audited before
+# it (the PCM-Net data, `pcmnet`), whose ratings exist by then. The position decides what an arm
+# is compared with, so the baselines come first (another order is refused when the profile loads)
+# and the arms are audited in the order of the list. Any other arm can be audited by naming it
+# with `--stage audit`.
+arms = ["sync", "pcmnet", "repair"]

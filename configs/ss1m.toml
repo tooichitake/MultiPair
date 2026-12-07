@@ -1,0 +1,5 @@
+# SS1M as a training source: the CC3M profile with its own caption sample.
+extends = "cc3m.toml"
+
+[source]
+name = "ss1m"

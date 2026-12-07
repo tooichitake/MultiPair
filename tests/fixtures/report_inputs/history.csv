@@ -1,0 +1,5 @@
+key,value,unit,source_record,source_sha256,note
+candidatesConsidered,55,designs,tests/fixtures/report_inputs/records/cited-record.json,674497d5fe411b67cb5536878c51d4328577c85f9e1726d16043579b6f82bfaf,number of designs read before the method was fixed
+syncParitySameImage,0.9999733693870863,share,tests/fixtures/report_inputs/records/cited-record.json,674497d5fe411b67cb5536878c51d4328577c85f9e1726d16043579b6f82bfaf,the released SynC procedure with the encoder of its paper picks the same picture as our reproduction (all captions)
+syncParityRetained,488159,captions,tests/fixtures/report_inputs/records/cited-record.json,674497d5fe411b67cb5536878c51d4328577c85f9e1726d16043579b6f82bfaf,captions kept by both the released procedure and our reproduction (paper encoder)
+syncParityCosine,0.9999999901933423,cosine,tests/fixtures/report_inputs/records/cited-record.json,674497d5fe411b67cb5536878c51d4328577c85f9e1726d16043579b6f82bfaf,smallest cosine between the released and our SigLIP2 image rows

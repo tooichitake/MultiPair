@@ -1,0 +1,57 @@
+# Dataset catalog: which prepared input (a key of data/raw/prepared-index.json, written by
+# tools/prepare_resources.py) serves each role. The prepare stage only reads prepared inputs; it
+# never downloads, moves or extracts anything.
+
+[sync_synthimgcap]
+annotation_key = "sync_annotations"
+metadata_images = "meta_images.json"
+metadata_captions = "meta_gt_captions.json"
+
+[sync_synthimgcap.coco]
+pixels_key = "synthimgcap_coco"
+expected_pairs = 542401
+original_tokens_key = "pcmnet_training_annotations"
+original_tokens_file = "mscoco_caption_anno_train.pkl"
+
+[sync_synthimgcap.flickr30k]
+pixels_key = "synthimgcap_flickr30k"
+metadata_key = "synthimgcap_flickr30k_metadata"
+image_ids_file = "image_ids.txt"
+prompts_file = "prompts.txt"
+expected_pairs = 144541
+original_tokens_key = "pcmnet_flickr30k_annotations"
+original_tokens_file = "mscoco_caption_anno_train.pkl"
+
+[evaluation.coco]
+annotations_key = "coco_karpathy"
+dataset_file = "dataset_coco.json"
+pixels_key = "coco2014_images"
+validation_images = 5000
+test_images = 5000
+
+[evaluation.flickr30k]
+annotations_key = "coco_karpathy"
+dataset_file = "dataset_flickr30k.json"
+pixels_key = "flickr30k_images"
+vocabulary_key = "pcmnet_flickr30k_vocabulary"   # PCM-Net's Flickr30K vocabulary replaces the COCO default
+validation_images = 1014
+test_images = 1000
+
+[evaluation.nocaps]
+# NoCaps validation (nocaps.org): 4,500 Open Images validation images with 10 references each,
+# labelled in-domain, near-domain or out-domain by their objects' overlap with COCO. The benchmark
+# "nocaps" of [evaluation] benchmarks, evaluated on this split; scored overall and per domain.
+annotations_key = "nocaps_val"
+annotation_file = "nocaps_val_4500_captions.json"
+pixels_key = "nocaps_val"
+validation_images = 4500
+references_per_image = 10
+
+[extensions]
+# A new locked sample, not the unpublished original SynC sample.
+count = 200000  # captions of the locked sample (the one place the size is defined)
+seed = 1234
+cc3m = "cc3m_captions"
+cc3m_text_asset = "Train_GCC-training.tsv"
+ss1m = "ss1m_corpus"
+ss1m_text_asset = "sentences.pkl"

@@ -1,0 +1,14 @@
+\begin{tabular}{l cccc}
+\toprule
+Training pairs & COCO & Flickr30k & CC3M & SS1M \\
+\midrule
+PCM-Net, sampled pairs & 63.3 & 62.5 & 68.5 & 61.7 \\
+SynC, sampled pairs & 69.1 & 65.8 & 65.4 & 63.8 \\
+\rowcolor{oursrow}MultiPair, sampled pairs & 63.4 & 62.5 & 68.4 & 67.9 \\
+\rowcolor{oursrow}MultiPair, caption with its own re-rendered image & 66.7 & 63.3 & 64.3 & 65.2 \\
+\rowcolor{oursrow}MultiPair, caption with a related re-rendered image & 60.7 & 61.3 & 60.9 & 66.3 \\
+\midrule
+$\Delta$ MultiPair vs.\ SynC, shared captions & +3.2 & \ensuremath{-}0.7 & +3.5 & \ensuremath{-}1.0 \\
+$\Delta$ MultiPair vs.\ PCM-Net, shared captions & +2.6 & +0.5 & +1.1 & +1.4 \\
+\bottomrule
+\end{tabular}

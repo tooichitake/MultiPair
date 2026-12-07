@@ -1,0 +1,22 @@
+# The control arms of the sampling question on the COCO source, with the PCM-Net captioner: is a
+# caption better trained with several images, or only trained more often? `repair_related1` and
+# `repair_related2` give a kept caption one or two images of other captions instead of three;
+# `repair_one_image` keeps the main arm's pairs and replaces every pair of a caption by the
+# caption's best pair. They use the main arm's pool, renders, first flow, reuse weight, retention
+# and cut, and draw no image. The profile sets no run name: it trains in the run tree of
+# `coco.toml` (stages 04 to 06 under the arm names) and reads stages 01 to 03 and the shared front
+# end there. The arms were registered on 2026-11-22, after the results of `coco.toml`, so they
+# train under a protocol record of their own and the record of the five other profiles stays as it
+# is.
+extends = "coco.toml"
+
+[experiment]
+protocol = "protocols/r22-protocol-controls.json"
+
+[training]
+# The order of the runs (one GPU job at a time).
+methods = ["repair_related1", "repair_related2", "repair_one_image"]
+
+[audit]
+# The control arms are not audited.
+arms = []

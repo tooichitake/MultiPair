@@ -1,0 +1,22 @@
+\begin{tabular}{l ccccccccc}
+\toprule
+Method & Pairs & Pairs per caption & Images per caption & Distinct images & Effective images & Largest reuse & $w^{\star}$ & Score & Pairs on re-rendered images (\%) \\
+\midrule
+PCM-Net & 1150 & 1.00 & 1.00 & 710 & 124 & 5 & -- & -- & 0.0 \\
+SynC & 1410 & 1.00 & 1.00 & 760 & 125 & 6 & -- & 0.900 & 0.0 \\
+\quad + selective re-rendering & 1140 & 2.85 & 2.85 & 710 & 129 & 4 & 0.036 & 0.831 & 30.0 \\
+\quad + multi-image pairing & 1410 & 3.52 & 3.52 & 760 & 128 & 6 & 0.036 & 0.837 & 0.0 \\
+\rowcolor{oursrow}\quad + both (MultiPair) & 1150 & 2.88 & 2.88 & 710 & 127 & 5 & 0.036 & 0.870 & 30.0 \\
+\midrule
+\multicolumn{10}{l}{\textit{Variants of MultiPair}} \\
+w/o reuse penalty & 1150 & 2.88 & 2.88 & 710 & 130 & 5 & 0.036 & 0.805 & 30.0 \\
+Random selection & 1410 & 3.52 & 3.52 & 760 & 131 & 6 & 0.036 & 0.803 & 30.0 \\
+All captions re-rendered & 1140 & 2.85 & 2.85 & 710 & 132 & 4 & 0.036 & 0.815 & 30.0 \\
+SD v1.4 generator & 1150 & 2.88 & 2.88 & 710 & 133 & 5 & 0.036 & 0.885 & 30.0 \\
+\midrule
+\multicolumn{10}{l}{\textit{Variants with fewer images}} \\
+One-image control & 1150 & 2.88 & 1.00 & 710 & 136 & 5 & 0.036 & 0.886 & 30.0 \\
+Up to one related image & 1410 & 3.52 & 3.52 & 760 & 134 & 6 & 0.036 & 0.879 & 30.0 \\
+Up to two related images & 1140 & 2.85 & 2.85 & 710 & 135 & 4 & 0.036 & 0.863 & 30.0 \\
+\bottomrule
+\end{tabular}

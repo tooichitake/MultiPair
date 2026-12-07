@@ -1,0 +1,43 @@
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.6\columnwidth}}
+\toprule
+Item & Setting \\
+\midrule
+\multicolumn{2}{l}{\textit{Selective re-rendering}} \\
+Generator & FLUX.2-klein-4B~\cite{flux}, 8-bit floating-point weights, 4 steps, no guidance, $512\times512$ \\
+Budget $\rho$ & 40\% of the captions \\
+Pilot set & 5000 uniformly sampled captions \\
+Predictor & ridge regression~\cite{ridge}, penalty chosen by leave-one-out cross-validation on the pilot set \\
+Inputs & 101 statistics and the SigLIP2~\cite{siglip2} text embedding \\
+Distance $d(c)$ & 500 $k$-means centers of the SigLIP2 text embeddings \\
+Rank sum & equal values share their mean rank; equal sums are ordered at random \\
+Poorly matched group & first 7.37\% of the captions by rank sum among the 13.5\% with the lowest $s^{\star}(c)$ \\
+Long-caption group & $\ell$ from the budget, words separated by white space, $\ell=11$ on COCO \\
+\midrule
+\multicolumn{2}{l}{\textit{Multi-image pairing}} \\
+Retrieval & SigLIP2 ViT-B/16 at $256\times256$, 15 candidates, 2 reverse captions \\
+Alignment score & all-MiniLM-L6-v2~\cite{allminilm} sentence embeddings \\
+Retention & 90\% of the captions, as in SynC \\
+Reuse weight $w^{\star}$ & knee point, 0.036 on COCO \\
+Related images & up to 3, one further flow each \\
+\midrule
+\multicolumn{2}{l}{\textit{Training of PCM-Net}} \\
+Captioner & PCM-Net, CLIP ViT-B/32~\cite{clip} \\
+Optimizer & Adam~\cite{adam}, $\beta_1=0.6$, $\beta_2=0.996$, $\epsilon=5\times10^{-9}$ \\
+Schedule & warm-up schedule of the Transformer~\cite{transformer}, 2500 warm-up steps; original recipe: 10\,000 \\
+Batch size and precision & 128, bfloat16 mixed precision; original recipe: batch size 32 \\
+Steps & 150 on COCO; original recipe: 12 epochs \\
+Decoding & beam search, beam size 3, at most 20 tokens \\
+Seeds & 1234, 1235, and 1236 \\
+\midrule
+\multicolumn{2}{l}{\textit{Training of SYN-ViECap}} \\
+Captioner & SYN-ViECap, GPT-2~\cite{gpt2} \\
+Optimizer & AdamW~\cite{adamw}, $\beta_1=0.9$, $\beta_2=0.999$, $\epsilon=10^{-6}$, no weight decay \\
+Schedule & linear warm-up of 5000 steps to the peak learning rate $2\times10^{-5}$, then linear decay \\
+Batch size and precision & 80, bfloat16 mixed precision \\
+Steps & 150 on COCO; original recipe: 15 epochs \\
+Decoding & beam search of beam size 5 on COCO and NoCaps, greedy search on Flickr30k, at most 64 tokens \\
+Entity prompt & the first 10 nouns of a training caption, filtered by the Visual Genome~\cite{visualgenome} objects of the ViECap release, each dropped with probability 0.4 \\
+Entity retrieval & CLIP classification with the 7 prompt templates over the 80 COCO categories on COCO and the 1848 Visual Genome, COCO, and Open Images~\cite{openimages} objects on Flickr30k and NoCaps; at most 3 entities whose probability at softmax temperature 0.01 is at least 0.4 on COCO and 0.2 on Flickr30k and NoCaps \\
+Seeds & 1234, 1235, and 1236 \\
+\bottomrule
+\end{tabular}

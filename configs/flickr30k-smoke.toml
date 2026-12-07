@@ -1,0 +1,19 @@
+# Smoke profile of Flickr30k as a training source: the main arm and `sync` on two windows, in a run
+# tree of its own, to see a second source work (stages 01-06) before a formal run. The fits are not
+# results. The render bank is the source's (a render is drawn once).
+extends = "flickr30k.toml"
+
+[experiment]
+run = "flickr30k-smoke"
+smoke = true
+
+[training]
+methods = ["sync", "repair"]
+windows = 2
+
+[audit]
+arms = ["sync", "repair"]  # a profile that changes methods restates its audit arms
+sample_pairs = 40  # a small panel, as in the COCO smoke profile
+render_pairs = 40
+human_sample_pairs = 20
+human_render_pairs = 20

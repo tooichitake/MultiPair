@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/openai/CLIP",
+  "commit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+  "source_path": "clip/model.py",
+  "upstream_sha256": "9902cbe5ee90a1da2aa3e6f043e8a23dc1f8831193b963785c9af03d5c7bef2c",
+  "vendored_path": "src/caption_curation/_vendor/openai_clip/vision.py",
+  "vendored_sha256": "01144acfe927a5c704c1b0506f86fa207a55fd955a666f5c39fe132588a21de8",
+  "extracted_classes": [
+    "LayerNorm",
+    "QuickGELU",
+    "ResidualAttentionBlock",
+    "Transformer",
+    "VisionTransformer"
+  ],
+  "adaptations": [
+    "Unmodified source class blocks; only required imports and provenance header added."
+  ],
+  "license": "MIT",
+  "license_sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db"
+}

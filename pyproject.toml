@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caption-curation"
+version = "0.23.0"
+description = "Caption curation for synthetic image-caption data: SynC front end, priority render selection, multi-image pair construction, PCM-Net and SYN-ViECap training, audit and report"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+runtime = [
+    "torch>=2.6", "torchvision>=0.21", "transformers>=4.49",
+    "huggingface-hub>=0.30", "sentence-transformers>=3",
+    "open-clip-torch>=3.3", "timm>=1.0.15", "sentencepiece>=0.2",
+    "diffusers>=0.30", "accelerate>=1", "scipy>=1.12",
+    "Pillow>=10", "psutil>=5.9", "numba>=0.65", "scikit-learn>=1.7",
+    "spacy>=3.8", "matplotlib>=3.9", "pandas>=2.2", "pyyaml>=6",
+    "safetensors>=0.4", "pycocoevalcap>=1.2", "tqdm>=4.66",
+]
+audit = ["vllm>=0.32"]  # Q-Judger engine (vlm/worker.py)
+tensorrt = ["torch-tensorrt>=2.13"]  # SD1.4 UNet engine of generation/tensorrt.py (CC3M/SS1M pool identities name it)
+notebooks = ["nbclient>=0.10", "nbformat>=5.10", "ipykernel>=6", "ipython>=8", "jupyter_client>=8"]
+dev = ["ruff>=0.15", "pytest>=9", "threadpoolctl>=3"]  # threadpoolctl: tests/unit/selection/conftest.py
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["caption_curation*"]
+
+[tool.setuptools.package-data]
+caption_curation = ["audit/prompts/*.txt", "_vendor/**/*.json",
+                    "_vendor/**/LICENSE*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = [
+    "src/caption_curation/_vendor",  # verbatim upstream code
+    "tests/fakes/viecap_release.py", # verbatim copies of the ViECap release, the oracle of tests
+    "notebooks/*.ipynb",             # generated from notebooks/src
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "I", "N", "B", "UP", "SIM",  # N: pep8-naming (PyTorch-style names)
+    "C4",       # a literal instead of dict(...) / list(...) calls and identity comprehensions
+    "RUF",      # sorted __all__, parenthesised and/or, ClassVar defaults, raw match= patterns
+    "T20",      # no print(): logging in src (stdout only where it is the program's output)
+    "PTH",      # pathlib instead of os.path / open(Path)
+    "RSE", "FURB", "PLE",
+    "PLW1510",  # subprocess.run states check= explicitly
+    "PLW0108",  # no lambda that only wraps a call
+    "PLR0402",  # from torch import nn, not import torch.nn as nn
+    "A", "ERA", "FA", "G", "ICN", "ISC", "LOG", "PIE", "PGH",  # clean today: guard rails
+    "NPY",      # numpy's legacy global RandomState only where the seeding code needs it
+]
+ignore = [
+    "SIM108",
+    "RUF007",   # zip(marks, marks[1:], strict=False) reads fine; pairwise is not clearer
+    "PTH105",   # os.replace is the atomic-publish primitive next to os.link / os.fsync
+]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/src/*.py" = ["E402", "B018", "T20"]  # cell imports; display expressions; cell output
+"tools/*.py" = ["T20"]                          # command-line programs print their result
+"tests/**" = ["T20", "PTH116"]                  # tests read os-level facts (st_nlink, st_mtime)
+"src/caption_curation/utils/rng.py" = ["NPY002"]  # snapshots and restores the global state
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+markers = [
+    "gpu: needs a CUDA device and pinned models",
+    "slow: starts Java or runs the tiny project end to end",
+    "regression: compares against numbers recorded earlier (golden files in tests/gpu/fixtures/); skips what is missing",
+]
+# gpu and regression tests are off by default; select them with -m gpu
+addopts = "--strict-markers -m 'not gpu and not regression'"
+tmp_path_retention_policy = "failed"  # a passing test's directory is removed (they reach 1.7 GB)
+tmp_path_retention_count = 1

@@ -1,0 +1,14 @@
+\begin{tabular}{l ccccc ccccc}
+\toprule
+\multirow{2}{*}{Method} & \multicolumn{5}{c}{CC3M $\Rightarrow$ COCO} & \multicolumn{5}{c}{SS1M $\Rightarrow$ COCO} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+ & B@4 & M & R & C & S & B@4 & M & R & C & S \\
+\midrule
+DeCap~\cite{decap} & 8.8 & 10.3 & -- & 11.8 & 13.3 & 8.9 & 10.4 & -- & 11.9 & 13.4 \\
+\midrule
+ICSD~\cite{icsd} & -- & -- & -- & -- & -- & 13.6 & 15.1 & 16.6 & 18.1 & 19.6 \\
+PCM-Net & 41.5 & 31.2 & 62.3 & 124.6 & 24.9 & 41.0 & 30.7 & 61.5 & 123.0 & 24.6 \\
+\quad + SynC & 42.2 & 31.7 & 63.3 & 126.6 & 25.3 & 41.7 & 31.2 & 62.5 & 125.0 & 25.0 \\
+\rowcolor{oursrow}\quad + MultiPair$^{\ddagger}$ & \textbf{43.5} & \textbf{32.7} & \textbf{65.3} & \textbf{130.6} & \textbf{26.1} & \textbf{43.0} & \textbf{32.2} & \textbf{64.5} & \textbf{129.0} & \textbf{25.8} \\
+\bottomrule
+\end{tabular}

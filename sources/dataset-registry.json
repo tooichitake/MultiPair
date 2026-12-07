@@ -1,0 +1,408 @@
+{
+ "schema": "dataset-registry-v1",
+ "checked_date": "2026-10-17",
+ "hash_policy": "null means no published or observed pinned digest is available; runtime writes actual SHA256 receipts, never a fabricated expected value.",
+ "datasets": {
+  "coco_karpathy": {
+   "source": "https://cs.stanford.edu/people/karpathy/deepimagesent/",
+   "source_version": "Author-hosted caption_datasets.zip; upstream SHA256 not published; observed SHA256 locked by download receipt",
+   "access_note": "Public caption/split annotations; image rights remain with original holders.",
+   "assets": [
+    {
+     "filename": "caption_datasets.zip",
+     "sha256": null,
+     "size_bytes": 36745453,
+     "url": "https://cs.stanford.edu/people/karpathy/deepimagesent/caption_datasets.zip",
+     "max_bytes": 100000000,
+     "sha256_origin": null
+    }
+   ],
+   "extract": "zip"
+  },
+  "pcmnet_assets": {
+   "source": "https://github.com/jianjieluo/PCM-Net/tree/5e0c8dbeabba8a407d7a8046bc8774dea9b07432",
+   "source_version": "5e0c8dbeabba8a407d7a8046bc8774dea9b07432",
+   "access_note": "Vocabulary file discovered through official README linked Google Drive; concept banks committed in official repository. Unknown vocabulary upstream digest is recorded honestly.",
+   "assets": [
+    {
+     "filename": "vocabulary.txt",
+     "sha256": null,
+     "size_bytes": 87399,
+     "drive_file_id": "14qEevYc8CaT2Ra4wha6VmaHacnsSIUT1",
+     "max_bytes": 200000,
+     "sha256_origin": null
+    },
+    {
+     "filename": "coco400_embeddings_ViT-B32_with_ensemble.pickle",
+     "sha256": "a1c15abe50ccae736390749cd932698acf2cd2f5634761f200a2c644e79ed364",
+     "size_bytes": null,
+     "url": "https://raw.githubusercontent.com/jianjieluo/PCM-Net/5e0c8dbeabba8a407d7a8046bc8774dea9b07432/data/coco400_embeddings_ViT-B32_with_ensemble.pickle",
+     "max_bytes": 20000000,
+     "sha256_origin": "derived_from_verified_pinned_git_blob"
+    },
+    {
+     "filename": "coco400_embeddings_ViT-L14_with_ensemble.pickle",
+     "sha256": "bea7b53840253646536c4d0f65cc0c26bdb88c05ca246856687cc059fb07d678",
+     "size_bytes": null,
+     "url": "https://raw.githubusercontent.com/jianjieluo/PCM-Net/5e0c8dbeabba8a407d7a8046bc8774dea9b07432/data/coco400_embeddings_ViT-L14_with_ensemble.pickle",
+     "max_bytes": 20000000,
+     "sha256_origin": "derived_from_verified_pinned_git_blob"
+    }
+   ]
+  },
+  "pcmnet_training_annotations": {
+   "source": "https://drive.google.com/drive/folders/1wQnl8DHM6xZLY9W3hyCOedJ1oq1NocX_",
+   "source_version": "Official PCM-Net README-linked shared release; upstream SHA256 not published",
+   "large_download": true,
+   "access_note": "Original PCM-Net training token arrays; full download not validated in this code revision.",
+   "assets": [
+    {
+     "filename": "mscoco_caption_anno_train.pkl",
+     "sha256": null,
+     "size_bytes": null,
+     "drive_file_id": "1wxyOMJWQVvSQZM9kaNg1tOVr_ln-NT9M",
+     "max_bytes": 2000000000,
+     "sha256_origin": null
+    }
+   ]
+  },
+  "sync_annotations": {
+   "source": "https://github.com/boreng0817/SynC/releases/tag/v1.0",
+   "source_version": "v1.0",
+   "large_download": true,
+   "access_note": "Official release annotations and precomputed features; contains no synthetic image pixels.",
+   "assets": [
+    {
+     "filename": "annotations.z01",
+     "sha256": "1e9171e1cbef7ed1eea38b7d34a128499d66c5763d44f2ff806d519cd07c3650",
+     "size_bytes": 1992294400,
+     "url": "https://github.com/boreng0817/SynC/releases/download/v1.0/annotations.z01",
+     "max_bytes": 1992294400,
+     "sha256_origin": "published_github_release_digest"
+    },
+    {
+     "filename": "annotations.zip",
+     "sha256": "e4359fa493bce810763288197d40d397f25abea322f736dae9927257a1d14996",
+     "size_bytes": 1143083275,
+     "url": "https://github.com/boreng0817/SynC/releases/download/v1.0/annotations.zip",
+     "max_bytes": 1143083275,
+     "sha256_origin": "published_github_release_digest"
+    },
+    {
+     "filename": "SHA256SUMS.txt",
+     "sha256": "c3ac0b68395f0ccd21ad0b927d020d6bd3f5b93484bc0b9a0213be81a76157a2",
+     "size_bytes": 246,
+     "url": "https://github.com/boreng0817/SynC/releases/download/v1.0/SHA256SUMS.txt",
+     "max_bytes": 246,
+     "sha256_origin": "published_github_release_digest"
+    }
+   ],
+   "extract": "split_zip"
+  },
+  "synthimgcap_coco": {
+   "source": "https://jianjieluo.github.io/SynthImgCap/",
+   "source_version": "Author-linked Google Drive COCO image release",
+   "large_download": true,
+   "access_note": "Dataset-specific redistribution license not located. Official author-linked shared archives; Google Drive quota/login may block downloads. This factual status does not introduce an extra approval requirement.",
+   "assets": [
+    {
+     "filename": "split_0_jpg.tar",
+     "sha256": null,
+     "size_bytes": 7327856640,
+     "drive_file_id": "16JIYD1IUsPBILn9HzxZcczKk54gEFxZo",
+     "max_bytes": 7327856640,
+     "sha256_origin": null
+    },
+    {
+     "filename": "split_1_jpg.tar",
+     "sha256": null,
+     "size_bytes": 7310827520,
+     "drive_file_id": "1UkNm-xdY4HA6_m_gZy8am2_sm0Fx3oPu",
+     "max_bytes": 7310827520,
+     "sha256_origin": null
+    },
+    {
+     "filename": "split_2_jpg.tar",
+     "sha256": null,
+     "size_bytes": 7312271360,
+     "drive_file_id": "14pxjbDlIpCMawPE2GdAEEMrtqgfFr44X",
+     "max_bytes": 7312271360,
+     "sha256_origin": null
+    },
+    {
+     "filename": "split_3_jpg.tar",
+     "sha256": null,
+     "size_bytes": 7329320960,
+     "drive_file_id": "1bxCpdYwRcqOe80C3u8BlbsA1KaqKSVaR",
+     "max_bytes": 7329320960,
+     "sha256_origin": null
+    },
+    {
+     "filename": "split_4_jpg.tar",
+     "sha256": null,
+     "size_bytes": 7314391040,
+     "drive_file_id": "1I_bUkS5tLZ-zc2ykaeOBzUverha77VVw",
+     "max_bytes": 7314391040,
+     "sha256_origin": null
+    },
+    {
+     "filename": "split_5_jpg.tar",
+     "sha256": null,
+     "size_bytes": 7308718080,
+     "drive_file_id": "1Srzpzi4Kh7GqX4XHDQ0Q6rZIdiTVechp",
+     "max_bytes": 7308718080,
+     "sha256_origin": null
+    },
+    {
+     "filename": "split_6_jpg.tar",
+     "sha256": null,
+     "size_bytes": 7324979200,
+     "drive_file_id": "1Ey2LP_TyA1O0IOOCrZYZCtGrlwZ5OdKa",
+     "max_bytes": 7324979200,
+     "sha256_origin": null
+    },
+    {
+     "filename": "split_7_jpg.tar",
+     "sha256": null,
+     "size_bytes": 7311902720,
+     "drive_file_id": "1gAyk1tJDRGRuvBuGw0yAqrDXrt0P6fM8",
+     "max_bytes": 7311902720,
+     "sha256_origin": null
+    }
+   ],
+   "extract": "tar_each"
+  },
+  "synthimgcap_flickr30k": {
+   "source": "https://jianjieluo.github.io/SynthImgCap/",
+   "source_version": "Author-linked Google Drive Flickr30k image release",
+   "large_download": true,
+   "access_note": "Dataset-specific redistribution license not located; underlying caption/image terms also apply. Google Drive quota/login may block downloads.",
+   "assets": [
+    {
+     "filename": "split_0_jpg.tar.aa",
+     "sha256": null,
+     "size_bytes": 5368709120,
+     "drive_file_id": "10dkHXLFwyXK-VkaRCpajCG1Pv3mS1dli",
+     "max_bytes": 5368709120,
+     "sha256_origin": null
+    },
+    {
+     "filename": "split_0_jpg.tar.ab",
+     "sha256": null,
+     "size_bytes": 5368709120,
+     "drive_file_id": "1d1ar99pA9CmGKCIt95RmJ1yYaWmbCrua",
+     "max_bytes": 5368709120,
+     "sha256_origin": null
+    },
+    {
+     "filename": "split_0_jpg.tar.ac",
+     "sha256": null,
+     "size_bytes": 5115682304,
+     "drive_file_id": "1qLhEYTYFVw86M-XB24Ir7BgPLNjrNuhp",
+     "max_bytes": 5115682304,
+     "sha256_origin": null
+    }
+   ],
+   "extract": "concat_tar"
+  },
+  "coco2014_images": {
+   "source": "https://cocodataset.org/#download",
+   "source_version": "2014",
+   "large_download": true,
+   "access_note": "COCO image rights remain with original owners. Only required for full evaluation, not text-only training.",
+   "assets": [
+    {
+     "filename": "train2014.zip",
+     "sha256": null,
+     "size_bytes": null,
+     "url": "http://images.cocodataset.org/zips/train2014.zip",
+     "max_bytes": 20000000000,
+     "sha256_origin": null
+    },
+    {
+     "filename": "val2014.zip",
+     "sha256": null,
+     "size_bytes": null,
+     "url": "http://images.cocodataset.org/zips/val2014.zip",
+     "max_bytes": 10000000000,
+     "sha256_origin": null
+    }
+   ],
+   "extract": "zip_each"
+  },
+  "flickr30k_images": {
+   "source": "https://shannon.cs.illinois.edu/DenotationGraph/data/index.html",
+   "source_version": "Original Flickr30k release, authorized URL required",
+   "large_download": true,
+   "access_note": "Original images are restricted to noncommercial research/education. Provider-authorized release URL is required through FLICKR30K_IMAGES_URL; acquisition remains code-driven.",
+   "assets": [
+    {
+     "filename": "flickr30k-images.tar.gz",
+     "url_environment": "FLICKR30K_IMAGES_URL",
+     "sha256": null,
+     "max_bytes": 12000000000,
+     "sha256_origin": null,
+     "token_environment": "FLICKR30K_IMAGES_TOKEN"
+    }
+   ],
+   "extract": "tar_each"
+  },
+  "cc3m_captions": {
+   "source": "https://github.com/google-research-datasets/conceptual-captions",
+   "source_version": "Google Conceptual Captions 3M original training/validation TSVs",
+   "large_download": true,
+   "access_note": "TSV metadata only; arbitrary third-party image URL rights and availability are separate.",
+   "assets": [
+    {
+     "filename": "Train_GCC-training.tsv",
+     "sha256": null,
+     "size_bytes": null,
+     "url": "https://storage.googleapis.com/gcc-data/Train/GCC-training.tsv",
+     "max_bytes": 2000000000,
+     "url_environment": "CC3M_TRAIN_URL",
+     "sha256_origin": null,
+     "token_environment": "CC3M_TRAIN_TOKEN"
+    },
+    {
+     "filename": "Validation_GCC-1.1.0-Validation.tsv",
+     "sha256": null,
+     "size_bytes": null,
+     "url": "https://storage.googleapis.com/gcc-data/Validation/GCC-1.1.0-Validation.tsv",
+     "max_bytes": 100000000,
+     "url_environment": "CC3M_VALIDATION_URL",
+     "sha256_origin": null,
+     "token_environment": "CC3M_VALIDATION_TOKEN"
+    }
+   ]
+  },
+  "ss1m_corpus": {
+   "source": "https://github.com/fengyang0317/unsupervised_captioning",
+   "source_version": "Author-linked original sentences.pkl; exact unpublished SynC200k sample identity is unavailable",
+   "large_download": true,
+   "access_note": "Prepare the author Baidu member unsupervised_captioning/data/sentences.pkl locally before running the experiment. The actual input contains2322635 caption-token rows; preserve source order and duplicates. No Notebook acquisition.",
+   "provider_share": "https://pan.baidu.com/s/1FKTBh1rFFWzo7FuhFwRztg",
+   "provider_reference": "https://github.com/fengyang0317/unsupervised_captioning/issues/42",
+   "assets": [
+    {
+     "filename": "sentences.pkl",
+     "sha256": "ecb156c9097162db705296539e69d03459c7e910d6eac23e8d49fcf0959ca23c",
+     "sha256_origin": "Observed verified Windows-to-WSL import, not an upstream-published checksum",
+     "size_bytes": 816892014,
+     "max_bytes": 1000000000
+    }
+   ],
+   "extract": null
+  },
+  "sync_source": {
+   "source": "https://github.com/boreng0817/SynC",
+   "source_version": "b42b95866bf62f13c41f6343780da600ef51f465",
+   "access_note": "Pinned official source used for bounded parity comparison; no upstream scripts are launched.",
+   "assets": [
+    {
+     "filename": "source.zip",
+     "url": "https://codeload.github.com/boreng0817/SynC/zip/b42b95866bf62f13c41f6343780da600ef51f465",
+     "sha256": null,
+     "size_bytes": null,
+     "max_bytes": 100000000,
+     "sha256_origin": null
+    }
+   ],
+   "extract": "zip",
+   "source_subdirectory": "SynC-b42b95866bf62f13c41f6343780da600ef51f465"
+  },
+  "pcmnet_source": {
+   "source": "https://github.com/jianjieluo/PCM-Net",
+   "source_version": "5e0c8dbeabba8a407d7a8046bc8774dea9b07432",
+   "access_note": "Pinned official source used for bounded parity comparison; no upstream scripts are launched.",
+   "assets": [
+    {
+     "filename": "source.zip",
+     "url": "https://codeload.github.com/jianjieluo/PCM-Net/zip/5e0c8dbeabba8a407d7a8046bc8774dea9b07432",
+     "sha256": null,
+     "size_bytes": null,
+     "max_bytes": 100000000,
+     "sha256_origin": null
+    }
+   ],
+   "extract": "zip",
+   "source_subdirectory": "PCM-Net-5e0c8dbeabba8a407d7a8046bc8774dea9b07432"
+  },
+  "pcmnet_flickr30k_annotations": {
+   "source": "https://drive.google.com/drive/folders/1sWlgeDKzKHRuAZAS-OuNWyct2yxE3qWD",
+   "source_version": "Official PCM-Net Flickr30k annotations folder",
+   "large_download": true,
+   "access_note": "Provider OAuth resolves official folder files automatically; FLICKR30K_TOKENS_URL may supply a provider-authorized endpoint. No COCO-token substitution.",
+   "assets": [
+    {
+     "filename": "mscoco_caption_anno_train.pkl",
+     "drive_folder_id": "1sWlgeDKzKHRuAZAS-OuNWyct2yxE3qWD",
+     "ancestor_contains": "flickr_stable_diffusion_vit_B32",
+     "url_environment": "FLICKR30K_TOKENS_URL",
+     "sha256": null,
+     "max_bytes": 2000000000,
+     "token_environment": "FLICKR30K_TOKENS_TOKEN"
+    }
+   ]
+  },
+  "pcmnet_flickr30k_vocabulary": {
+   "source": "https://drive.google.com/drive/folders/1sWlgeDKzKHRuAZAS-OuNWyct2yxE3qWD",
+   "source_version": "Official PCM-Net Flickr30k vocabulary",
+   "assets": [
+    {
+     "filename": "vocabulary.txt",
+     "drive_folder_id": "1sWlgeDKzKHRuAZAS-OuNWyct2yxE3qWD",
+     "ancestor_contains": "flickr_dataset",
+     "url_environment": "FLICKR30K_VOCABULARY_URL",
+     "sha256": null,
+     "max_bytes": 1000000,
+     "token_environment": "FLICKR30K_VOCABULARY_TOKEN"
+    }
+   ]
+  },
+  "synthimgcap_flickr30k_metadata": {
+   "source": "https://drive.google.com/drive/folders/1qm4TfPX2IVTj4-Q2VjDjc03hlz30HoPh",
+   "source_version": "SynthImgCap/Flickr30k-SD/misc author-published image_ids.txt and prompts.txt",
+   "large_download": false,
+   "access_note": "Corresponding original rows bind literal synthetic IDs to complete prompts; preserve row order and text, strip only line endings. Both144541 rows were validated against released pixel and token IDs.",
+   "assets": [
+    {
+     "filename": "image_ids.txt",
+     "sha256": "096c4cbcc63d874faa8eaf5661f71600217c3890dfcf8d3d46c1ed4295863a4b",
+     "sha256_origin": "Observed authentic HTTPS input download, not an upstream-published checksum",
+     "size_bytes": 1300867,
+     "drive_file_id": "1L4oiC4MoHmn-g5P1PZ0zKYuxG6ktCR12",
+     "max_bytes": 20000000
+    },
+    {
+     "filename": "prompts.txt",
+     "sha256": "3f65f38f81738802a2a20821bfb069075c05d7e688983a58e36b9f0518c22245",
+     "sha256_origin": "Observed authentic HTTPS input download, not an upstream-published checksum",
+     "size_bytes": 9596948,
+     "drive_file_id": "1U03kykiYbUp64lPE-hva82YOnP4scuuK",
+     "max_bytes": 20000000
+    }
+   ],
+   "extract": null
+  },
+  "nocaps_val": {
+   "source": "https://nocaps.org/download",
+   "source_version": "nocaps validation captions 0.1 (2018-11-06) from the official Google Drive link of nocaps.org; images are the Open Images V4 validation originals named by open_images_id",
+   "access_note": "Public validation captions (CC BY 2.0); images from Open Images (CC BY 2.0, rights with the original holders). The official S3 caption URL answers 403 since 2026; the download page links Google Drive.",
+   "assets": [
+    {
+     "filename": "nocaps_val_4500_captions.json",
+     "sha256": null,
+     "size_bytes": 6159547,
+     "drive_file_id": "1zrsLhT94nazJ5h-LleHsU4AojHBqpcA0",
+     "max_bytes": 20000000,
+     "sha256_origin": null
+    }
+   ],
+   "listed_images": {
+    "annotation": "nocaps_val_4500_captions.json",
+    "url": "https://s3.amazonaws.com/open-images-dataset/validation/{open_images_id}.jpg",
+    "directory": "images"
+   }
+  }
+ }
+}
